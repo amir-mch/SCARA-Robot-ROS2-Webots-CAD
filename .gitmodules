@@ -1,0 +1,3 @@
+[submodule "SCARA_WorkSpace"]
+	path = SCARA_WorkSpace
+	url = https://github.com/amir-mch/Scara_Robotic_Arm.git
