@@ -1,0 +1,10 @@
+SCARA_WorkSpace/build/
+SCARA_WorkSpace/install/
+SCARA_WorkSpace/log/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*_Backup.zip
+ویدئو/
+.vscode/

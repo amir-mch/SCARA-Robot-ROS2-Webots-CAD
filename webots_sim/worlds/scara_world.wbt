@@ -1,0 +1,109 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "../protos/ScaraRobot.proto"
+
+WorldInfo {
+  info [
+    "Parametric 3-rod leadscrew SCARA robot simulation."
+  ]
+  title "SCARA Robot Simulation"
+  basicTimeStep 16
+}
+
+Viewpoint {
+  orientation -0.1753 0.2547 0.9510 2.226
+  position 0.52 -0.44 0.36
+}
+
+Background {
+  skyColor [
+    0.88 0.90 0.93
+  ]
+}
+
+DirectionalLight {
+  ambientIntensity 0.65
+  color 1 0.99 0.96
+  direction -0.5 0.4 -0.8
+  intensity 1.1
+  castShadows TRUE
+}
+
+DirectionalLight {
+  ambientIntensity 0.25
+  color 0.92 0.95 1.0
+  direction 0.6 -0.5 -0.4
+  intensity 0.5
+}
+
+# Wooden workbench tabletop (top surface at z = 0.0)
+DEF Workbench Solid {
+  translation 0.16 0 -0.015
+  name "workbench"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.62 0.45 0.30
+        roughness 0.65
+        metalness 0.02
+      }
+      geometry Box {
+        size 0.90 0.70 0.030
+      }
+    }
+  ]
+  boundingObject Box {
+    size 0.90 0.70 0.030
+  }
+}
+
+# Dark desk mat in front of the robot
+DEF DeskMat Solid {
+  translation 0.34 0 0.001
+  name "desk_mat"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.10 0.11 0.13
+        roughness 0.85
+        metalness 0.0
+      }
+      geometry Box {
+        size 0.45 0.44 0.002
+      }
+    }
+  ]
+  boundingObject Box {
+    size 0.45 0.44 0.002
+  }
+}
+
+# Yellow target pen/stick for scale reference (as in video 1)
+DEF TargetPen Solid {
+  translation 0.36 0 0.072
+  name "target_pen"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.95 0.82 0.12
+        roughness 0.40
+        metalness 0.05
+      }
+      geometry Cylinder {
+        height 0.140
+        radius 0.007
+      }
+    }
+  ]
+  boundingObject Cylinder {
+    height 0.140
+    radius 0.007
+  }
+}
+
+ScaraRobot {
+  translation 0 0 0
+  rotation 0 0 1 0
+  name "scara_robot"
+  controller "<none>"
+}
