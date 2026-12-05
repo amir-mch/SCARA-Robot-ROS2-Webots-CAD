@@ -158,9 +158,9 @@ def make_nema17(x, y, z, flip_z=False, indent="        "):
     )
 
 
-def make_micro_servo(x, y, z, rot_str="0 0 1 0", indent="                        "):
+def make_micro_servo(x, y, z, rot_str="0 0 1 0", body_app="USE BlackPLA", indent="                        "):
     """
-    Create a detailed black micro/mini servo (SG90/MG90S style) with output shaft
+    Create a detailed micro/mini servo (SG90/MG90S style) with output shaft
     aligned along +X in local servo coordinates (rotatable via rot_str) at (x, y, z).
     """
     return (
@@ -173,7 +173,7 @@ def make_micro_servo(x, y, z, rot_str="0 0 1 0", indent="                       
         f"{indent}      translation 0 0 -0.003\n"
         f"{indent}      children [\n"
         f"{indent}        Shape {{\n"
-        f"{indent}          appearance USE BlackPLA\n"
+        f"{indent}          appearance {body_app}\n"
         f"{indent}          geometry Box {{ size 0.022 0.013 0.022 }}\n"
         f"{indent}        }}\n"
         f"{indent}      ]\n"
@@ -183,7 +183,7 @@ def make_micro_servo(x, y, z, rot_str="0 0 1 0", indent="                       
         f"{indent}      translation -0.003 0 -0.003\n"
         f"{indent}      children [\n"
         f"{indent}        Shape {{\n"
-        f"{indent}          appearance USE BlackPLA\n"
+        f"{indent}          appearance {body_app}\n"
         f"{indent}          geometry Box {{ size 0.0025 0.013 0.032 }}\n"
         f"{indent}        }}\n"
         f"{indent}      ]\n"
@@ -391,6 +391,17 @@ def make_jaw_geometry(side_sign, jaw_len, jaw_thick, gear_r, is_servo_driven=Tru
         f"{indent}    }}\n"
         f"{indent}  ]\n"
         f"{indent}}}\n"
+        f"{indent}# Horizontal silver guide pin on outer knuckle (Rec2.mp4)\n"
+        f"{indent}Transform {{\n"
+        f"{indent}  translation {fmt(jaw_thick * 0.5 + 0.004)} {fmt(y2)} {fmt(z2 + 0.006)}\n"
+        f"{indent}  rotation 0 1 0 1.570796\n"
+        f"{indent}  children [\n"
+        f"{indent}    Shape {{\n"
+        f"{indent}      appearance USE ChromeSteel\n"
+        f"{indent}      geometry Cylinder {{ height 0.012 radius 0.0014 }}\n"
+        f"{indent}    }}\n"
+        f"{indent}  ]\n"
+        f"{indent}}}\n"
     )
 
 
@@ -577,6 +588,31 @@ def make_timing_belt(p1, r1, p2, r2, z, belt_h, belt_t, indent="            "):
     )
 
 
+def make_microswitch(x, y, z, rot_str="0 0 1 0", indent="          "):
+    """Create a 12x6x6mm SPDT limit microswitch with silver lever and 3 solder pins."""
+    return (
+        f"{indent}Transform {{\n"
+        f"{indent}  translation {fmt(x)} {fmt(y)} {fmt(z)}\n"
+        f"{indent}  rotation {rot_str}\n"
+        f"{indent}  children [\n"
+        f"{indent}    Shape {{ appearance USE BlackPLA geometry Box {{ size 0.012 0.0055 0.006 }} }}\n"
+        f"{indent}    Transform {{\n"
+        f"{indent}      translation 0.003 0 0.0033\n"
+        f"{indent}      children [ Shape {{ appearance USE ConnectorWhite geometry Cylinder {{ height 0.0012 radius 0.0009 }} }} ]\n"
+        f"{indent}    }}\n"
+        f"{indent}    Transform {{\n"
+        f"{indent}      translation 0.0005 0 0.0044\n"
+        f"{indent}      rotation 0 1 0 -0.22\n"
+        f"{indent}      children [ Shape {{ appearance USE AluminumSilver geometry Box {{ size 0.012 0.0038 0.0006 }} }} ]\n"
+        f"{indent}    }}\n"
+        f"{indent}    Transform {{ translation -0.004 0 -0.0045 children [ Shape {{ appearance USE AluminumSilver geometry Box {{ size 0.0009 0.0016 0.003 }} }} ] }}\n"
+        f"{indent}    Transform {{ translation  0.000 0 -0.0045 children [ Shape {{ appearance USE AluminumSilver geometry Box {{ size 0.0009 0.0016 0.003 }} }} ] }}\n"
+        f"{indent}    Transform {{ translation  0.004 0 -0.0045 children [ Shape {{ appearance USE AluminumSilver geometry Box {{ size 0.0009 0.0016 0.003 }} }} ] }}\n"
+        f"{indent}  ]\n"
+        f"{indent}}}\n"
+    )
+
+
 def make_top_electronics(pcb_l, pcb_w, pcb_t, pcb_z, indent="          "):
     """
     Create the top perfboard with modularly socketed ESP32-WROOM-32 DevKit V4
@@ -704,6 +740,24 @@ def make_top_electronics(pcb_l, pcb_w, pcb_t, pcb_z, indent="          "):
         f"{indent}Transform {{\n"
         f"{indent}  translation 0 0 {fmt(pcb_z)}\n"
         f"{indent}  children [\n"
+        f"{indent}    # Dark spacer mounting plate underneath perfboard\n"
+        f"{indent}    Transform {{\n"
+        f"{indent}      translation 0 0 {fmt(-pcb_t * 0.5 - 0.0035)}\n"
+        f"{indent}      children [ Shape {{ appearance USE DarkSteel geometry Box {{ size {fmt(pcb_l * 0.96)} {fmt(pcb_w * 0.92)} 0.003 }} }} ]\n"
+        f"{indent}    }}\n"
+        f"{indent}    # 3 white 3-pin JST-XH limit/servo connectors on front edge\n"
+        f"{indent}    Transform {{\n"
+        f"{indent}      translation 0.032 {fmt(-pcb_w * 0.44)} {fmt(top_z + 0.0035)}\n"
+        f"{indent}      children [ Shape {{ appearance USE ConnectorWhite geometry Box {{ size 0.009 0.006 0.007 }} }} ]\n"
+        f"{indent}    }}\n"
+        f"{indent}    Transform {{\n"
+        f"{indent}      translation 0.043 {fmt(-pcb_w * 0.44)} {fmt(top_z + 0.0035)}\n"
+        f"{indent}      children [ Shape {{ appearance USE ConnectorWhite geometry Box {{ size 0.009 0.006 0.007 }} }} ]\n"
+        f"{indent}    }}\n"
+        f"{indent}    Transform {{\n"
+        f"{indent}      translation 0.054 {fmt(-pcb_w * 0.44)} {fmt(top_z + 0.0035)}\n"
+        f"{indent}      children [ Shape {{ appearance USE ConnectorWhite geometry Box {{ size 0.009 0.006 0.007 }} }} ]\n"
+        f"{indent}    }}\n"
         f"{indent}    # Perfboard base (فیبر سوراخ‌دار)\n"
         f"{indent}    Shape {{\n"
         f"{indent}      appearance USE PcbBoard\n"
@@ -1057,21 +1111,8 @@ def generate_proto(dims):
         f"              Shape {{ appearance USE DarkSteel geometry Cylinder {{ height 0.0074 radius 0.0085 }} }}\n"
         f"            ]\n"
         f"          }}\n"
-        f"          # Z-axis Homing Microswitch mounted on rear edge of middle plate\n"
-        f"          Transform {{\n"
-        f"            translation -0.026 -0.018 {fmt(motor_mount_z + motor_mount_t * 0.5 + 0.003)}\n"
-        f"            children [\n"
-        f"              Shape {{ appearance USE BlackPLA geometry Box {{ size 0.012 0.006 0.006 }} }}\n"
-        f"              Transform {{\n"
-        f"                translation 0.001 0 0.0042\n"
-        f"                rotation 0 1 0 -0.22\n"
-        f"                children [ Shape {{ appearance USE AluminumSilver geometry Box {{ size 0.011 0.004 0.0008 }} }} ]\n"
-        f"              }}\n"
-        f"              Transform {{ translation -0.004 0 -0.004 children [ Shape {{ appearance USE AluminumSilver geometry Box {{ size 0.001 0.002 0.003 }} }} ] }}\n"
-        f"              Transform {{ translation  0.000 0 -0.004 children [ Shape {{ appearance USE AluminumSilver geometry Box {{ size 0.001 0.002 0.003 }} }} ] }}\n"
-        f"              Transform {{ translation  0.004 0 -0.004 children [ Shape {{ appearance USE AluminumSilver geometry Box {{ size 0.001 0.002 0.003 }} }} ] }}\n"
-        f"            ]\n"
-        f"          }}\n"
+        f"          # Z-axis Homing Microswitch on front-right edge of middle plate (Rec2.mp4)\n"
+        f"{make_microswitch(0.008, -0.024, motor_mount_z + motor_mount_t * 0.5 + 0.002, rot_str='0 0 1 -0.52', indent='          ')}"
     )
 
     # Detailed aluminum flexible spiral shaft coupler
@@ -1293,7 +1334,7 @@ def generate_proto(dims):
 
     # Wrist relative x/z inside Link 2 frame (flush with Servo 1 downward output shaft)
     wrist_rel_x = L2 - 0.002
-    wrist_rel_z = l2_beam_z - 0.0115
+    wrist_rel_z = l2_beam_z - 0.0065
 
     # Gripper pivots inside Wrist frame
     grip_pivot_x = 0.024
@@ -1416,6 +1457,13 @@ PROTO ScaraRobot [
               emissiveColor 0.60 0.05 0.05
               roughness 0.30
               metalness 0.00
+            }}
+          }}
+          Shape {{
+            appearance DEF ServoBlue PBRAppearance {{
+              baseColor 0.08 0.35 0.85
+              roughness 0.35
+              metalness 0.10
             }}
           }}
         ]
@@ -1560,6 +1608,8 @@ PROTO ScaraRobot [
             # Closed-loop GT2 toothed timing belts to coaxial shoulder pulley stack
 {belt1_str}
 {belt2_str}
+            # Y-axis (Joint 1) Homing Microswitch on -Y side wall of Z-carriage (Rec2.mp4)
+{make_microswitch(0.046, -0.025, carriage_t * 0.5 + 0.001, rot_str="0 0 1 0.15", indent="            ")}
 
             # ==================================================================
             # JOINT 1: UPPER ARM (L1)
@@ -1665,6 +1715,22 @@ PROTO ScaraRobot [
                   }}
                   # Belt 3: closed-loop GT2 toothed belt from Shoulder Tier 3 to Elbow Tier 2
 {belt3_str}
+                  # X-axis (Joint 2) Homing Microswitch on -Y side of Link 1 (Rec2.mp4)
+{make_microswitch(0.042, -l1_w * 0.5 - 0.0025, l1_beam_z + 0.004, rot_str="1 0 0 1.570796", indent="                  ")}
+                  # Two vertical steel guide/stop pins & side M3 screw on Link 1 (Rec2.mp4)
+                  Transform {{
+                    translation 0.034 0 {fmt(l1_beam_z + l1_t * 0.5 + 0.010)}
+                    children [ Shape {{ appearance USE ChromeSteel geometry Cylinder {{ height 0.020 radius 0.0015 }} }} ]
+                  }}
+                  Transform {{
+                    translation 0.064 0 {fmt(l1_beam_z + l1_t * 0.5 + 0.010)}
+                    children [ Shape {{ appearance USE ChromeSteel geometry Cylinder {{ height 0.020 radius 0.0015 }} }} ]
+                  }}
+                  Transform {{
+                    translation 0.088 {fmt(-l1_w * 0.5 - 0.0006)} {fmt(l1_beam_z)}
+                    rotation 1 0 0 1.570796
+                    children [ Shape {{ appearance USE ChromeSteel geometry Cylinder {{ height 0.0015 radius 0.0022 }} }} ]
+                  }}
 
                   # ============================================================
                   # JOINT 2: FOREARM (L2)
@@ -1720,8 +1786,8 @@ PROTO ScaraRobot [
                             }}
                           ]
                         }}
-                        # Servo 1: Wrist rotation micro-servo embedded horizontally at tip of Link 2 (shaft pointing -Z)
-{make_micro_servo(L2 - 0.002, 0.0, l2_beam_z + 0.006, rot_str="0 1 0 1.570796", indent="                        ")}
+                        # Servo 1: Wrist rotation micro-servo mounted upright at tip of Link 2 (top half visible above arm, shaft pointing -Z)
+{make_micro_servo(L2 - 0.002, 0.0, l2_beam_z + 0.011, rot_str="0 1 0 1.570796", indent="                        ")}
                         Transform {{
                           translation {fmt(L2 - 0.016)} 0.005 {fmt(l2_beam_z + l2_t * 0.5 + 0.0005)}
                           children [ Shape {{ appearance USE ChromeSteel geometry Cylinder {{ height 0.002 radius 0.0014 }} }} ]
@@ -1783,18 +1849,28 @@ PROTO ScaraRobot [
                                   }}
                                 ]
                               }}
-                              # Vertical front mounting plate holding Servo 2 & bearing jaw
+                              # Arched black gripper wing bracket holding Servo 2 & bearing jaw (Rec2.mp4)
                               Transform {{
                                 translation 0.015 0 -0.019
                                 children [
                                   Shape {{
                                     appearance USE BlackPLA
-                                    geometry Box {{ size 0.007 0.046 0.032 }}
+                                    geometry Box {{ size 0.007 0.044 0.026 }}
+                                  }}
+                                  Transform {{
+                                    translation 0 0.024 -0.008
+                                    rotation 1 0 0 -0.42
+                                    children [ Shape {{ appearance USE BlackPLA geometry Box {{ size 0.007 0.024 0.016 }} }} ]
+                                  }}
+                                  Transform {{
+                                    translation 0 -0.024 -0.008
+                                    rotation 1 0 0 0.42
+                                    children [ Shape {{ appearance USE BlackPLA geometry Box {{ size 0.007 0.024 0.016 }} }} ]
                                   }}
                                 ]
                               }}
-                              # Servo 2: Gripper actuation micro-servo recessed behind +Y jaw
-{make_micro_servo(grip_pivot_x - 0.0205, grip_pivot_y, grip_pivot_z, rot_str="0 0 1 0", indent="                              ")}
+                              # Servo 2: Translucent blue SG90 gripper servo recessed behind +Y jaw (Rec2.mp4)
+{make_micro_servo(grip_pivot_x - 0.0205, grip_pivot_y, grip_pivot_z, rot_str="0 0 1 0", body_app="USE ServoBlue", indent="                              ")}
                               # Miniature ball bearing & M3 bolt on -Y side of wrist plate for passive jaw
                               Transform {{
                                 translation {fmt(grip_pivot_x - 0.005)} {fmt(-grip_pivot_y)} {fmt(grip_pivot_z)}
