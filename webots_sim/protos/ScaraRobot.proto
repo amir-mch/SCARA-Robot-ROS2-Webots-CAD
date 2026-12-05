@@ -4651,9 +4651,13 @@ PROTO ScaraRobot [
               ]
             }
 
-            # Y-axis (Joint 1) Homing Microswitch on +Y side of Z-carriage, rotated 90 deg
+            # Y-axis (Joint 1) Homing Microswitch moved back onto main carriage body near front column
             Transform {
-              translation 0.046 0.026 0.0085
+              translation 0.026 0.022 0
+              children [ Shape { appearance USE YellowPLA geometry Box { size 0.018 0.020 0.012 } } ]
+            }
+            Transform {
+              translation 0.026 0.024 0.0085
               rotation 0 0 1 1.570796
               children [
                 Shape { appearance USE BlackPLA geometry Box { size 0.012 0.0055 0.006 } }
