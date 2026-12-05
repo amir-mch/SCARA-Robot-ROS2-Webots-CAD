@@ -80,7 +80,7 @@ DEF DeskMat Solid {
 
 # Yellow target pen/stick for scale reference (as in video 1)
 DEF TargetPen Solid {
-  translation 0.315 0 0.072
+  translation 0.325 0 0.072
   name "target_pen"
   children [
     Shape {

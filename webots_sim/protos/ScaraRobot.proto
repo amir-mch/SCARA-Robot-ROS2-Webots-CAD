@@ -126,92 +126,110 @@ PROTO ScaraRobot [
         children [
           # Open yellow triangular base frame
           Transform {
+            translation 0 0 0.005
+            children [
+              Shape {
+                appearance USE YellowPLA
+                geometry Cylinder { height 0.010 radius 0.064 subdivision 32 }
+              }
+            ]
+          }
+          Transform {
             translation 0 0 0.011
             children [
               Transform {
-                translation -0.044 0 0
+                translation 0.044 0 0.005
                 children [
                   Shape {
                     appearance USE YellowPLA
-                    geometry Cylinder { height 0.022 radius 0.015 }
+                    geometry Cylinder { height 0.032 radius 0.014 }
                   }
                 ]
               }
               Transform {
-                translation -0.066 0 -0.006
-                rotation 0 0 1 3.141593
+                translation 0.059677 0.036588 -0.006
                 children [
                   Shape {
                     appearance USE YellowPLA
-                    geometry Box { size 0.024 0.028 0.010 }
+                    geometry Cylinder { height 0.010 radius 0.009 }
+                  }
+                  Transform {
+                    translation 0 0 0.0052
+                    children [ Shape { appearance USE DarkSteel geometry Cylinder { height 0.001 radius 0.0022 } } ]
                   }
                 ]
               }
               Transform {
-                translation 0.022 0.038105 0
+                translation -0.022 0.038105 0.005
                 children [
                   Shape {
                     appearance USE YellowPLA
-                    geometry Cylinder { height 0.022 radius 0.015 }
+                    geometry Cylinder { height 0.032 radius 0.014 }
                   }
                 ]
               }
               Transform {
-                translation 0.033 0.057158 -0.006
-                rotation 0 0 1 1.047198
+                translation -0.061525 0.033387 -0.006
                 children [
                   Shape {
                     appearance USE YellowPLA
-                    geometry Box { size 0.024 0.028 0.010 }
+                    geometry Cylinder { height 0.010 radius 0.009 }
+                  }
+                  Transform {
+                    translation 0 0 0.0052
+                    children [ Shape { appearance USE DarkSteel geometry Cylinder { height 0.001 radius 0.0022 } } ]
                   }
                 ]
               }
               Transform {
-                translation 0.022 -0.038105 0
+                translation -0.022 -0.038105 0.005
                 children [
                   Shape {
                     appearance USE YellowPLA
-                    geometry Cylinder { height 0.022 radius 0.015 }
+                    geometry Cylinder { height 0.032 radius 0.014 }
                   }
                 ]
               }
               Transform {
-                translation 0.033 -0.057158 -0.006
-                rotation 0 0 1 -1.047198
+                translation 0.001848 -0.069976 -0.006
                 children [
                   Shape {
                     appearance USE YellowPLA
-                    geometry Box { size 0.024 0.028 0.010 }
+                    geometry Cylinder { height 0.010 radius 0.009 }
+                  }
+                  Transform {
+                    translation 0 0 0.0052
+                    children [ Shape { appearance USE DarkSteel geometry Cylinder { height 0.001 radius 0.0022 } } ]
                   }
                 ]
               }
               Transform {
-                translation -0.011 0.019053 0
-                rotation 0 0 1 0.523599
-                children [
-                  Shape {
-                    appearance USE YellowPLA
-                    geometry Box { size 0.07621 0.018 0.022 }
-                  }
-                ]
-              }
-              Transform {
-                translation 0.022 0 0
-                rotation 0 0 1 -1.570796
-                children [
-                  Shape {
-                    appearance USE YellowPLA
-                    geometry Box { size 0.07621 0.018 0.022 }
-                  }
-                ]
-              }
-              Transform {
-                translation -0.011 -0.019053 0
+                translation 0.011 0.019053 0
                 rotation 0 0 1 2.617994
                 children [
                   Shape {
                     appearance USE YellowPLA
-                    geometry Box { size 0.07621 0.018 0.022 }
+                    geometry Box { size 0.07621 0.016 0.022 }
+                  }
+                ]
+              }
+              Transform {
+                translation -0.022 0 0
+                rotation 0 0 1 -1.570796
+                children [
+                  Shape {
+                    appearance USE YellowPLA
+                    geometry Box { size 0.07621 0.016 0.022 }
+                  }
+                ]
+              }
+              Transform {
+                translation 0.011 -0.019053 0
+                rotation 0 0 1 0.523599
+                children [
+                  Shape {
+                    appearance USE YellowPLA
+                    geometry Box { size 0.07621 0.016 0.022 }
                   }
                 ]
               }
@@ -220,7 +238,7 @@ PROTO ScaraRobot [
 
           # Z-axis NEMA-17 stepper motor mounted under motor plate
           Transform {
-            translation 0 0 0.036
+            translation 0 0 0.024
             rotation 0 0 1 0
             children [
               # Bottom aluminum endcap (-20..-12 mm)
@@ -412,183 +430,129 @@ PROTO ScaraRobot [
 
           # Yellow triangular motor mount plate on top of Z NEMA-17
           Transform {
-            translation 0 0 0.06
+            translation 0 0 0.082
             children [
               Transform {
-                translation -0.044 0 0
+                translation 0.044 0 0
                 children [
                   Shape {
                     appearance USE YellowPLA
-                    geometry Cylinder { height 0.008 radius 0.01 }
+                    geometry Cylinder { height 0.006 radius 0.01 }
                   }
                 ]
               }
               Transform {
-                translation 0.022 0.038105 0
+                translation -0.022 0.038105 0
                 children [
                   Shape {
                     appearance USE YellowPLA
-                    geometry Cylinder { height 0.008 radius 0.01 }
+                    geometry Cylinder { height 0.006 radius 0.01 }
                   }
                 ]
               }
               Transform {
-                translation 0.022 -0.038105 0
+                translation -0.022 -0.038105 0
                 children [
                   Shape {
                     appearance USE YellowPLA
-                    geometry Cylinder { height 0.008 radius 0.01 }
+                    geometry Cylinder { height 0.006 radius 0.01 }
+                  }
+                ]
+              }
+              Transform {
+                translation 0.011 0.019053 0
+                rotation 0 0 1 2.617994
+                children [
+                  Shape {
+                    appearance USE YellowPLA
+                    geometry Box { size 0.07621 0.016 0.006 }
+                  }
+                ]
+              }
+              Transform {
+                translation -0.022 0 0
+                rotation 0 0 1 -1.570796
+                children [
+                  Shape {
+                    appearance USE YellowPLA
+                    geometry Box { size 0.07621 0.016 0.006 }
+                  }
+                ]
+              }
+              Transform {
+                translation 0.011 -0.019053 0
+                rotation 0 0 1 0.523599
+                children [
+                  Shape {
+                    appearance USE YellowPLA
+                    geometry Box { size 0.07621 0.016 0.006 }
+                  }
+                ]
+              }
+              Shape {
+                appearance USE YellowPLA
+                geometry Cylinder { height 0.006 radius 0.018 }
+              }
+              Transform {
+                translation 0.022 0 0
+                rotation 0 0 1 0
+                children [
+                  Shape {
+                    appearance USE YellowPLA
+                    geometry Box { size 0.044 0.014 0.006 }
                   }
                 ]
               }
               Transform {
                 translation -0.011 0.019053 0
-                rotation 0 0 1 0.523599
+                rotation 0 0 1 2.094395
                 children [
                   Shape {
                     appearance USE YellowPLA
-                    geometry Box { size 0.07621 0.016 0.008 }
-                  }
-                ]
-              }
-              Transform {
-                translation 0.022 0 0
-                rotation 0 0 1 -1.570796
-                children [
-                  Shape {
-                    appearance USE YellowPLA
-                    geometry Box { size 0.07621 0.016 0.008 }
+                    geometry Box { size 0.044 0.014 0.006 }
                   }
                 ]
               }
               Transform {
                 translation -0.011 -0.019053 0
-                rotation 0 0 1 2.617994
+                rotation 0 0 1 -2.094395
                 children [
                   Shape {
                     appearance USE YellowPLA
-                    geometry Box { size 0.07621 0.016 0.008 }
+                    geometry Box { size 0.044 0.014 0.006 }
                   }
                 ]
               }
             ]
           }
+          # 608ZZ guide bearing in middle triangular brace plate
           Transform {
-            translation 0 0 0.06
+            translation 0 0 0.082
             children [
+              Shape { appearance USE AluminumSilver geometry Cylinder { height 0.007 radius 0.011 } }
+              Shape { appearance USE DarkSteel geometry Cylinder { height 0.0074 radius 0.0085 } }
+            ]
+          }
+          # Z-axis Homing Microswitch mounted on rear edge of middle plate
+          Transform {
+            translation -0.026 -0.018 0.088
+            children [
+              Shape { appearance USE BlackPLA geometry Box { size 0.012 0.006 0.006 } }
               Transform {
-                translation 0 0.0155 0
-                rotation 0 0 1 0
-                children [
-                  Shape {
-                    appearance USE YellowPLA
-                    geometry Box { size 0.042 0.01 0.008 }
-                  }
-                ]
+                translation 0.001 0 0.0042
+                rotation 0 1 0 -0.22
+                children [ Shape { appearance USE AluminumSilver geometry Box { size 0.011 0.004 0.0008 } } ]
               }
-              Transform {
-                translation 0 -0.0155 0
-                rotation 0 0 1 0
-                children [
-                  Shape {
-                    appearance USE YellowPLA
-                    geometry Box { size 0.042 0.01 0.008 }
-                  }
-                ]
-              }
-              Transform {
-                translation 0.0155 0 0
-                rotation 0 0 1 1.570796
-                children [
-                  Shape {
-                    appearance USE YellowPLA
-                    geometry Box { size 0.042 0.01 0.008 }
-                  }
-                ]
-              }
-              Transform {
-                translation -0.0155 0 0
-                rotation 0 0 1 1.570796
-                children [
-                  Shape {
-                    appearance USE YellowPLA
-                    geometry Box { size 0.042 0.01 0.008 }
-                  }
-                ]
-              }
-              Transform {
-                translation -0.03124 0 0
-                rotation 0 0 1 3.141593
-                children [
-                  Shape {
-                    appearance USE YellowPLA
-                    geometry Box { size 0.02552 0.014 0.008 }
-                  }
-                ]
-              }
-              Transform {
-                translation 0.01562 0.027055 0
-                rotation 0 0 1 1.047198
-                children [
-                  Shape {
-                    appearance USE YellowPLA
-                    geometry Box { size 0.02552 0.014 0.008 }
-                  }
-                ]
-              }
-              Transform {
-                translation 0.01562 -0.027055 0
-                rotation 0 0 1 -1.047198
-                children [
-                  Shape {
-                    appearance USE YellowPLA
-                    geometry Box { size 0.02552 0.014 0.008 }
-                  }
-                ]
-              }
-              Transform {
-                translation -0.0155 -0.0155 0.0054
-                children [
-                  Shape {
-                    appearance USE DarkSteel
-                    geometry Cylinder { height 0.0028 radius 0.0026 }
-                  }
-                ]
-              }
-              Transform {
-                translation -0.0155 0.0155 0.0054
-                children [
-                  Shape {
-                    appearance USE DarkSteel
-                    geometry Cylinder { height 0.0028 radius 0.0026 }
-                  }
-                ]
-              }
-              Transform {
-                translation 0.0155 -0.0155 0.0054
-                children [
-                  Shape {
-                    appearance USE DarkSteel
-                    geometry Cylinder { height 0.0028 radius 0.0026 }
-                  }
-                ]
-              }
-              Transform {
-                translation 0.0155 0.0155 0.0054
-                children [
-                  Shape {
-                    appearance USE DarkSteel
-                    geometry Cylinder { height 0.0028 radius 0.0026 }
-                  }
-                ]
-              }
+              Transform { translation -0.004 0 -0.004 children [ Shape { appearance USE AluminumSilver geometry Box { size 0.001 0.002 0.003 } } ] }
+              Transform { translation  0.000 0 -0.004 children [ Shape { appearance USE AluminumSilver geometry Box { size 0.001 0.002 0.003 } } ] }
+              Transform { translation  0.004 0 -0.004 children [ Shape { appearance USE AluminumSilver geometry Box { size 0.001 0.002 0.003 } } ] }
             ]
           }
 
           # Detailed aluminum flexible spiral shaft coupler
           # Aluminum flexible spiral shaft coupler
           Transform {
-            translation 0 0 0.0715
+            translation 0 0 0.0515
             children [
               Shape {
                 appearance USE AluminumSilver
@@ -602,7 +566,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.0895
+            translation 0 0 0.0695
             children [
               Shape {
                 appearance USE AluminumSilver
@@ -616,7 +580,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.076375
+            translation 0 0 0.056375
             children [
               Shape {
                 appearance USE DarkSteel
@@ -625,7 +589,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.07775
+            translation 0 0 0.05775
             children [
               Shape {
                 appearance USE AluminumSilver
@@ -634,7 +598,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.079125
+            translation 0 0 0.059125
             children [
               Shape {
                 appearance USE DarkSteel
@@ -643,7 +607,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.0805
+            translation 0 0 0.0605
             children [
               Shape {
                 appearance USE AluminumSilver
@@ -652,7 +616,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.081875
+            translation 0 0 0.061875
             children [
               Shape {
                 appearance USE DarkSteel
@@ -661,7 +625,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.08325
+            translation 0 0 0.06325
             children [
               Shape {
                 appearance USE AluminumSilver
@@ -670,7 +634,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.084625
+            translation 0 0 0.064625
             children [
               Shape {
                 appearance USE DarkSteel
@@ -682,16 +646,16 @@ PROTO ScaraRobot [
           # Central visibly threaded T8 leadscrew + 608ZZ top bearing
           # Central T8 threaded leadscrew core
           Transform {
-            translation 0 0 0.1726
+            translation 0 0 0.1626
             children [
               Shape {
                 appearance USE StepperBody
-                geometry Cylinder { height 0.1792 radius 0.0032 }
+                geometry Cylinder { height 0.1992 radius 0.0032 }
               }
             ]
           }
           Transform {
-            translation 0 0 0.095
+            translation 0 0 0.075
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -700,7 +664,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.0978
+            translation 0 0 0.0778
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -709,7 +673,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1006
+            translation 0 0 0.0806
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -718,7 +682,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1034
+            translation 0 0 0.0834
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -727,7 +691,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1062
+            translation 0 0 0.0862
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -736,7 +700,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.109
+            translation 0 0 0.089
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -745,7 +709,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1118
+            translation 0 0 0.0918
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -754,7 +718,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1146
+            translation 0 0 0.0946
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -763,7 +727,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1174
+            translation 0 0 0.0974
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -772,7 +736,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1202
+            translation 0 0 0.1002
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -781,7 +745,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.123
+            translation 0 0 0.103
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -790,7 +754,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1258
+            translation 0 0 0.1058
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -799,7 +763,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1286
+            translation 0 0 0.1086
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -808,7 +772,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1314
+            translation 0 0 0.1114
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -817,7 +781,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1342
+            translation 0 0 0.1142
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -826,7 +790,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.137
+            translation 0 0 0.117
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -835,7 +799,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1398
+            translation 0 0 0.1198
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -844,7 +808,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1426
+            translation 0 0 0.1226
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -853,7 +817,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1454
+            translation 0 0 0.1254
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -862,7 +826,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1482
+            translation 0 0 0.1282
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -871,7 +835,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.151
+            translation 0 0 0.131
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -880,7 +844,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1538
+            translation 0 0 0.1338
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -889,7 +853,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1566
+            translation 0 0 0.1366
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -898,7 +862,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1594
+            translation 0 0 0.1394
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -907,7 +871,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1622
+            translation 0 0 0.1422
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -916,7 +880,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.165
+            translation 0 0 0.145
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -925,7 +889,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1678
+            translation 0 0 0.1478
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -934,7 +898,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1706
+            translation 0 0 0.1506
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -943,7 +907,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1734
+            translation 0 0 0.1534
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -952,7 +916,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1762
+            translation 0 0 0.1562
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -961,7 +925,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.179
+            translation 0 0 0.159
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -970,7 +934,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1818
+            translation 0 0 0.1618
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -979,7 +943,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1846
+            translation 0 0 0.1646
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -988,7 +952,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1874
+            translation 0 0 0.1674
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -997,7 +961,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1902
+            translation 0 0 0.1702
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1006,7 +970,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.193
+            translation 0 0 0.173
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1015,7 +979,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1958
+            translation 0 0 0.1758
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1024,7 +988,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.1986
+            translation 0 0 0.1786
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1033,7 +997,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.2014
+            translation 0 0 0.1814
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1042,7 +1006,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.2042
+            translation 0 0 0.1842
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1051,7 +1015,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.207
+            translation 0 0 0.187
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1060,7 +1024,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.2098
+            translation 0 0 0.1898
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1069,7 +1033,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.2126
+            translation 0 0 0.1926
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1078,7 +1042,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.2154
+            translation 0 0 0.1954
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1087,7 +1051,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.2182
+            translation 0 0 0.1982
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1096,7 +1060,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.221
+            translation 0 0 0.201
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1105,7 +1069,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.2238
+            translation 0 0 0.2038
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1114,7 +1078,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.2266
+            translation 0 0 0.2066
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1123,7 +1087,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.2294
+            translation 0 0 0.2094
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1132,7 +1096,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.2322
+            translation 0 0 0.2122
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1141,7 +1105,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.235
+            translation 0 0 0.215
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1150,7 +1114,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.2378
+            translation 0 0 0.2178
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1159,7 +1123,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.2406
+            translation 0 0 0.2206
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1168,7 +1132,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.2434
+            translation 0 0 0.2234
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1177,7 +1141,7 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.2462
+            translation 0 0 0.2262
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1186,7 +1150,70 @@ PROTO ScaraRobot [
             ]
           }
           Transform {
-            translation 0 0 0.249
+            translation 0 0 0.229
+            children [
+              Shape {
+                appearance USE ChromeSteel
+                geometry Cylinder { height 0.0012 radius 0.004 subdivision 12 }
+              }
+            ]
+          }
+          Transform {
+            translation 0 0 0.2318
+            children [
+              Shape {
+                appearance USE ChromeSteel
+                geometry Cylinder { height 0.0012 radius 0.004 subdivision 12 }
+              }
+            ]
+          }
+          Transform {
+            translation 0 0 0.2346
+            children [
+              Shape {
+                appearance USE ChromeSteel
+                geometry Cylinder { height 0.0012 radius 0.004 subdivision 12 }
+              }
+            ]
+          }
+          Transform {
+            translation 0 0 0.2374
+            children [
+              Shape {
+                appearance USE ChromeSteel
+                geometry Cylinder { height 0.0012 radius 0.004 subdivision 12 }
+              }
+            ]
+          }
+          Transform {
+            translation 0 0 0.2402
+            children [
+              Shape {
+                appearance USE ChromeSteel
+                geometry Cylinder { height 0.0012 radius 0.004 subdivision 12 }
+              }
+            ]
+          }
+          Transform {
+            translation 0 0 0.243
+            children [
+              Shape {
+                appearance USE ChromeSteel
+                geometry Cylinder { height 0.0012 radius 0.004 subdivision 12 }
+              }
+            ]
+          }
+          Transform {
+            translation 0 0 0.2458
+            children [
+              Shape {
+                appearance USE ChromeSteel
+                geometry Cylinder { height 0.0012 radius 0.004 subdivision 12 }
+              }
+            ]
+          }
+          Transform {
+            translation 0 0 0.2486
             children [
               Shape {
                 appearance USE ChromeSteel
@@ -1215,7 +1242,7 @@ PROTO ScaraRobot [
 
           # 3 smooth vertical chrome guide rods
         Transform {
-          translation -0.044 0 0.1364
+          translation 0.044 0 0.1364
           children [
             Shape {
               appearance USE ChromeSteel
@@ -1224,7 +1251,7 @@ PROTO ScaraRobot [
           ]
         }
         Transform {
-          translation 0.022 0.038105 0.1364
+          translation -0.022 0.038105 0.1364
           children [
             Shape {
               appearance USE ChromeSteel
@@ -1233,7 +1260,7 @@ PROTO ScaraRobot [
           ]
         }
         Transform {
-          translation 0.022 -0.038105 0.1364
+          translation -0.022 -0.038105 0.1364
           children [
             Shape {
               appearance USE ChromeSteel
@@ -1247,7 +1274,7 @@ PROTO ScaraRobot [
             translation 0 0 0.258
             children [
               Transform {
-                translation -0.044 0 0
+                translation 0.044 0 0
                 children [
                   Shape {
                     appearance USE YellowPLA
@@ -1256,7 +1283,7 @@ PROTO ScaraRobot [
                 ]
               }
               Transform {
-                translation 0.022 0.038105 0
+                translation -0.022 0.038105 0
                 children [
                   Shape {
                     appearance USE YellowPLA
@@ -1265,7 +1292,7 @@ PROTO ScaraRobot [
                 ]
               }
               Transform {
-                translation 0.022 -0.038105 0
+                translation -0.022 -0.038105 0
                 children [
                   Shape {
                     appearance USE YellowPLA
@@ -1274,8 +1301,8 @@ PROTO ScaraRobot [
                 ]
               }
               Transform {
-                translation -0.011 0.019053 0
-                rotation 0 0 1 0.523599
+                translation 0.011 0.019053 0
+                rotation 0 0 1 2.617994
                 children [
                   Shape {
                     appearance USE YellowPLA
@@ -1284,7 +1311,7 @@ PROTO ScaraRobot [
                 ]
               }
               Transform {
-                translation 0.022 0 0
+                translation -0.022 0 0
                 rotation 0 0 1 -1.570796
                 children [
                   Shape {
@@ -1294,8 +1321,8 @@ PROTO ScaraRobot [
                 ]
               }
               Transform {
-                translation -0.011 -0.019053 0
-                rotation 0 0 1 2.617994
+                translation 0.011 -0.019053 0
+                rotation 0 0 1 0.523599
                 children [
                   Shape {
                     appearance USE YellowPLA
@@ -1308,8 +1335,8 @@ PROTO ScaraRobot [
                 geometry Cylinder { height 0.012 radius 0.018 }
               }
               Transform {
-                translation -0.022 0 0
-                rotation 0 0 1 3.141593
+                translation 0.022 0 0
+                rotation 0 0 1 0
                 children [
                   Shape {
                     appearance USE YellowPLA
@@ -1318,8 +1345,8 @@ PROTO ScaraRobot [
                 ]
               }
               Transform {
-                translation 0.011 0.019053 0
-                rotation 0 0 1 1.047198
+                translation -0.011 0.019053 0
+                rotation 0 0 1 2.094395
                 children [
                   Shape {
                     appearance USE YellowPLA
@@ -1328,8 +1355,8 @@ PROTO ScaraRobot [
                 ]
               }
               Transform {
-                translation 0.011 -0.019053 0
-                rotation 0 0 1 -1.047198
+                translation -0.011 -0.019053 0
+                rotation 0 0 1 -2.094395
                 children [
                   Shape {
                     appearance USE YellowPLA
@@ -2011,7 +2038,7 @@ PROTO ScaraRobot [
         device [
           LinearMotor {
             name "z_motor"
-            minPosition 0.118
+            minPosition 0.132
             maxPosition 0.225
             maxVelocity 0.15
             maxForce 50
@@ -2029,93 +2056,93 @@ PROTO ScaraRobot [
               translation 0 0 0
               children [
                 Transform {
-                  translation -0.044 0 0
+                  translation 0.044 0 0
                   children [
                     Shape {
                       appearance USE YellowPLA
-                      geometry Cylinder { height 0.022 radius 0.01 }
+                      geometry Cylinder { height 0.012 radius 0.01 }
                     }
                   ]
                 }
                 Transform {
-                  translation 0.022 0.038105 0
+                  translation -0.022 0.038105 0
                   children [
                     Shape {
                       appearance USE YellowPLA
-                      geometry Cylinder { height 0.022 radius 0.01 }
+                      geometry Cylinder { height 0.012 radius 0.01 }
                     }
                   ]
                 }
                 Transform {
-                  translation 0.022 -0.038105 0
+                  translation -0.022 -0.038105 0
                   children [
                     Shape {
                       appearance USE YellowPLA
-                      geometry Cylinder { height 0.022 radius 0.01 }
-                    }
-                  ]
-                }
-                Transform {
-                  translation -0.011 0.019053 0
-                  rotation 0 0 1 0.523599
-                  children [
-                    Shape {
-                      appearance USE YellowPLA
-                      geometry Box { size 0.07621 0.016 0.022 }
-                    }
-                  ]
-                }
-                Transform {
-                  translation 0.022 0 0
-                  rotation 0 0 1 -1.570796
-                  children [
-                    Shape {
-                      appearance USE YellowPLA
-                      geometry Box { size 0.07621 0.016 0.022 }
-                    }
-                  ]
-                }
-                Transform {
-                  translation -0.011 -0.019053 0
-                  rotation 0 0 1 2.617994
-                  children [
-                    Shape {
-                      appearance USE YellowPLA
-                      geometry Box { size 0.07621 0.016 0.022 }
-                    }
-                  ]
-                }
-                Shape {
-                  appearance USE YellowPLA
-                  geometry Cylinder { height 0.022 radius 0.018 }
-                }
-                Transform {
-                  translation -0.022 0 0
-                  rotation 0 0 1 3.141593
-                  children [
-                    Shape {
-                      appearance USE YellowPLA
-                      geometry Box { size 0.044 0.014 0.022 }
+                      geometry Cylinder { height 0.012 radius 0.01 }
                     }
                   ]
                 }
                 Transform {
                   translation 0.011 0.019053 0
-                  rotation 0 0 1 1.047198
+                  rotation 0 0 1 2.617994
                   children [
                     Shape {
                       appearance USE YellowPLA
-                      geometry Box { size 0.044 0.014 0.022 }
+                      geometry Box { size 0.07621 0.016 0.012 }
+                    }
+                  ]
+                }
+                Transform {
+                  translation -0.022 0 0
+                  rotation 0 0 1 -1.570796
+                  children [
+                    Shape {
+                      appearance USE YellowPLA
+                      geometry Box { size 0.07621 0.016 0.012 }
                     }
                   ]
                 }
                 Transform {
                   translation 0.011 -0.019053 0
-                  rotation 0 0 1 -1.047198
+                  rotation 0 0 1 0.523599
                   children [
                     Shape {
                       appearance USE YellowPLA
-                      geometry Box { size 0.044 0.014 0.022 }
+                      geometry Box { size 0.07621 0.016 0.012 }
+                    }
+                  ]
+                }
+                Shape {
+                  appearance USE YellowPLA
+                  geometry Cylinder { height 0.012 radius 0.018 }
+                }
+                Transform {
+                  translation 0.022 0 0
+                  rotation 0 0 1 0
+                  children [
+                    Shape {
+                      appearance USE YellowPLA
+                      geometry Box { size 0.044 0.014 0.012 }
+                    }
+                  ]
+                }
+                Transform {
+                  translation -0.011 0.019053 0
+                  rotation 0 0 1 2.094395
+                  children [
+                    Shape {
+                      appearance USE YellowPLA
+                      geometry Box { size 0.044 0.014 0.012 }
+                    }
+                  ]
+                }
+                Transform {
+                  translation -0.011 -0.019053 0
+                  rotation 0 0 1 -2.094395
+                  children [
+                    Shape {
+                      appearance USE YellowPLA
+                      geometry Box { size 0.044 0.014 0.012 }
                     }
                   ]
                 }
@@ -2124,7 +2151,7 @@ PROTO ScaraRobot [
 
             # Central brass flanged T8 leadscrew nut + 4 M3 screws
             Transform {
-              translation 0 0 0.01275
+              translation 0 0 0.00775
               children [
                 Shape {
                   appearance USE BrassNut
@@ -2159,64 +2186,85 @@ PROTO ScaraRobot [
             }
             # 3 LM8UU linear bearing collars
             Transform {
-              translation -0.044 0 0
+              translation 0.044 0 0
               children [
                 Shape {
                   appearance USE AluminumSilver
-                  geometry Cylinder { height 0.03 radius 0.0076 }
+                  geometry Cylinder { height 0.02 radius 0.0076 }
                 }
               ]
             }
             Transform {
-              translation 0.022 0.038105 0
+              translation -0.022 0.038105 0
               children [
                 Shape {
                   appearance USE AluminumSilver
-                  geometry Cylinder { height 0.03 radius 0.0076 }
+                  geometry Cylinder { height 0.02 radius 0.0076 }
                 }
               ]
             }
             Transform {
-              translation 0.022 -0.038105 0
+              translation -0.022 -0.038105 0
               children [
                 Shape {
                   appearance USE AluminumSilver
-                  geometry Cylinder { height 0.03 radius 0.0076 }
+                  geometry Cylinder { height 0.02 radius 0.0076 }
                 }
               ]
             }
 
-            # Forward shoulder shelf extending to Joint 1 pivot
+            # Forward shoulder shelf extending from front (0 deg) rod to Joint 1 pivot
             Transform {
-              translation 0.044 0 0
+              translation 0.059 0 0
               children [
                 Shape {
                   appearance USE YellowPLA
-                  geometry Box { size 0.088 0.064 0.022 }
+                  geometry Box { size 0.046 0.052 0.012 }
                 }
               ]
             }
             Transform {
-              translation 0.064 0 0
+              translation 0.074 0 0
               children [
                 Shape {
                   appearance USE YellowPLA
-                  geometry Cylinder { height 0.022 radius 0.030 }
+                  geometry Cylinder { height 0.012 radius 0.026 }
+                }
+              ]
+            }
+            # Two sloped yellow triangular reinforcing ribs on top of Z-carriage
+            Transform {
+              translation 0.004 0.026 0.01
+              rotation 0 0 1 -0.45
+              children [
+                Shape {
+                  appearance USE YellowPLA
+                  geometry Box { size 0.068 0.007 0.010 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.004 -0.026 0.01
+              rotation 0 0 1 0.45
+              children [
+                Shape {
+                  appearance USE YellowPLA
+                  geometry Box { size 0.068 0.007 0.010 }
                 }
               ]
             }
             # Upper X & Y NEMA-17 motors mounted underneath the Z-carriage
             Transform {
-              translation -0.024 0.034 0
+              translation -0.052 0.023 0
               children [
                 Shape {
                   appearance USE YellowPLA
-                  geometry Box { size 0.046 0.046 0.022 }
+                  geometry Box { size 0.046 0.046 0.012 }
                 }
               ]
             }
             Transform {
-              translation -0.0395 0.0185 0.0124
+              translation -0.0675 0.0075 0.0074
               children [
                 Shape {
                   appearance USE DarkSteel
@@ -2225,7 +2273,7 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.0395 0.0495 0.0124
+              translation -0.0675 0.0385 0.0074
               children [
                 Shape {
                   appearance USE DarkSteel
@@ -2234,7 +2282,7 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.0085 0.0185 0.0124
+              translation -0.0365 0.0075 0.0074
               children [
                 Shape {
                   appearance USE DarkSteel
@@ -2243,7 +2291,7 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.0085 0.0495 0.0124
+              translation -0.0365 0.0385 0.0074
               children [
                 Shape {
                   appearance USE DarkSteel
@@ -2252,16 +2300,16 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.024 -0.034 0
+              translation -0.052 -0.023 0
               children [
                 Shape {
                   appearance USE YellowPLA
-                  geometry Box { size 0.046 0.046 0.022 }
+                  geometry Box { size 0.046 0.046 0.012 }
                 }
               ]
             }
             Transform {
-              translation -0.0395 -0.0495 0.0124
+              translation -0.0675 -0.0385 0.0074
               children [
                 Shape {
                   appearance USE DarkSteel
@@ -2270,7 +2318,7 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.0395 -0.0185 0.0124
+              translation -0.0675 -0.0075 0.0074
               children [
                 Shape {
                   appearance USE DarkSteel
@@ -2279,7 +2327,7 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.0085 -0.0495 0.0124
+              translation -0.0365 -0.0385 0.0074
               children [
                 Shape {
                   appearance USE DarkSteel
@@ -2288,7 +2336,7 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.0085 -0.0185 0.0124
+              translation -0.0365 -0.0075 0.0074
               children [
                 Shape {
                   appearance USE DarkSteel
@@ -2298,7 +2346,7 @@ PROTO ScaraRobot [
             }
 
             Transform {
-              translation -0.024 -0.034 -0.031
+              translation -0.052 -0.023 -0.026
               rotation 0 0 1 0
               children [
                 # Bottom aluminum endcap (-20..-12 mm)
@@ -2489,7 +2537,7 @@ PROTO ScaraRobot [
             }
 
             Transform {
-              translation -0.024 0.034 -0.031
+              translation -0.052 0.023 -0.026
               rotation 0 0 1 0
               children [
                 # Bottom aluminum endcap (-20..-12 mm)
@@ -2680,18 +2728,18 @@ PROTO ScaraRobot [
             }
 
             Transform {
-              translation -0.024 0.034 0.02375
+              translation -0.052 0.023 0.02375
               children [
                 Shape {
                   appearance USE ChromeSteel
-                  geometry Cylinder { height 0.0255 radius 0.0025 }
+                  geometry Cylinder { height 0.0155 radius 0.0025 }
                 }
               ]
             }
 
             # 20T aluminum GT2 pulleys on motor shafts (lower tier = Y, upper tier = X)
             Transform {
-              translation -0.024 -0.034 0.019
+              translation -0.052 -0.023 0.014
               children [
                 # Pulley toothed body
                 Shape {
@@ -2843,7 +2891,7 @@ PROTO ScaraRobot [
             }
 
             Transform {
-              translation -0.024 0.034 0.0305
+              translation -0.052 0.023 0.0255
               children [
                 # Pulley toothed body
                 Shape {
@@ -2996,22 +3044,22 @@ PROTO ScaraRobot [
 
             # Closed-loop GT2 toothed timing belts to coaxial shoulder pulley stack
             Transform {
-              translation 0 0 0.019
+              translation 0 0 0.014
               children [
-            # Closed-loop GT2 toothed timing belt at z=0.019
+            # Closed-loop GT2 toothed timing belt at z=0.014
             Transform {
-              translation 0.016827 -0.000757 0
-              rotation 0 0 1 0.534259
+              translation 0.01015 0.005028 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.098574 0.0016 0.006 }
+                  geometry Box { size 0.131232 0.0016 0.006 }
                 }
               ]
             }
             Transform {
-              translation -0.021413 -0.02417 0
-              rotation 0 0 1 0.534259
+              translation -0.048074 -0.014069 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3020,8 +3068,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.017373 -0.02178 0
-              rotation 0 0 1 0.534259
+              translation -0.043758 -0.012707 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3030,8 +3078,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.013334 -0.01939 0
-              rotation 0 0 1 0.534259
+              translation -0.039442 -0.011346 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3040,8 +3088,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.009294 -0.017 0
-              rotation 0 0 1 0.534259
+              translation -0.035127 -0.009985 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3050,8 +3098,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.005254 -0.01461 0
-              rotation 0 0 1 0.534259
+              translation -0.030811 -0.008623 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3060,8 +3108,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.001214 -0.012219 0
-              rotation 0 0 1 0.534259
+              translation -0.026496 -0.007262 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3070,8 +3118,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.002826 -0.009829 0
-              rotation 0 0 1 0.534259
+              translation -0.02218 -0.005901 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3080,8 +3128,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.006866 -0.007439 0
-              rotation 0 0 1 0.534259
+              translation -0.017864 -0.004539 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3090,8 +3138,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.010906 -0.005049 0
-              rotation 0 0 1 0.534259
+              translation -0.013549 -0.003178 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3100,8 +3148,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.014945 -0.002659 0
-              rotation 0 0 1 0.534259
+              translation -0.009233 -0.001817 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3110,8 +3158,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.018985 -0.000268 0
-              rotation 0 0 1 0.534259
+              translation -0.004917 -0.000455 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3120,8 +3168,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.023025 0.002122 0
-              rotation 0 0 1 0.534259
+              translation -0.000602 0.000906 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3130,8 +3178,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.027065 0.004512 0
-              rotation 0 0 1 0.534259
+              translation 0.003714 0.002267 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3140,8 +3188,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.031105 0.006902 0
-              rotation 0 0 1 0.534259
+              translation 0.008029 0.003628 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3150,8 +3198,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.035145 0.009292 0
-              rotation 0 0 1 0.534259
+              translation 0.012345 0.00499 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3160,8 +3208,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.039185 0.011682 0
-              rotation 0 0 1 0.534259
+              translation 0.016661 0.006351 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3170,8 +3218,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.043224 0.014073 0
-              rotation 0 0 1 0.534259
+              translation 0.020976 0.007712 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3180,8 +3228,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.047264 0.016463 0
-              rotation 0 0 1 0.534259
+              translation 0.025292 0.009074 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3190,8 +3238,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.051304 0.018853 0
-              rotation 0 0 1 0.534259
+              translation 0.029607 0.010435 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3200,8 +3248,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.055344 0.021243 0
-              rotation 0 0 1 0.534259
+              translation 0.033923 0.011796 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3210,18 +3258,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.028573 -0.031157 0
-              rotation 0 0 1 0.203133
-              children [
-                Shape {
-                  appearance USE BeltRubber
-                  geometry Box { size 0.098574 0.0016 0.006 }
-                }
-              ]
-            }
-            Transform {
-              translation -0.015476 -0.039537 0
-              rotation 0 0 1 0.203133
+              translation 0.038239 0.013158 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3230,8 +3268,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.010879 -0.03859 0
-              rotation 0 0 1 0.203133
+              translation 0.042554 0.014519 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3240,8 +3278,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.006281 -0.037643 0
-              rotation 0 0 1 0.203133
+              translation 0.04687 0.01588 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3250,8 +3288,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.001684 -0.036696 0
-              rotation 0 0 1 0.203133
+              translation 0.051186 0.017242 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3260,8 +3298,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.002914 -0.035749 0
-              rotation 0 0 1 0.203133
+              translation 0.055501 0.018603 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3270,8 +3308,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.007511 -0.034802 0
-              rotation 0 0 1 0.203133
+              translation 0.059817 0.019964 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3280,8 +3318,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.012109 -0.033855 0
-              rotation 0 0 1 0.203133
+              translation 0.064132 0.021326 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3290,8 +3328,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.016706 -0.032908 0
-              rotation 0 0 1 0.203133
+              translation 0.068448 0.022687 0
+              rotation 0 0 1 0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3300,8 +3338,18 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.021304 -0.031961 0
-              rotation 0 0 1 0.203133
+              translation 0.016045 -0.027262 0
+              rotation 0 0 1 0.055542
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.131232 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation -0.045171 -0.029968 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3310,8 +3358,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.025901 -0.031014 0
-              rotation 0 0 1 0.203133
+              translation -0.040653 -0.029717 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3320,8 +3368,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.030499 -0.030067 0
-              rotation 0 0 1 0.203133
+              translation -0.036135 -0.029466 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3330,8 +3378,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.035096 -0.02912 0
-              rotation 0 0 1 0.203133
+              translation -0.031617 -0.029214 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3340,8 +3388,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.039693 -0.028173 0
-              rotation 0 0 1 0.203133
+              translation -0.027098 -0.028963 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3350,8 +3398,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.044291 -0.027226 0
-              rotation 0 0 1 0.203133
+              translation -0.02258 -0.028712 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3360,8 +3408,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.048888 -0.026279 0
-              rotation 0 0 1 0.203133
+              translation -0.018062 -0.028461 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3370,8 +3418,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.053486 -0.025332 0
-              rotation 0 0 1 0.203133
+              translation -0.013544 -0.02821 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3380,8 +3428,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.058083 -0.024386 0
-              rotation 0 0 1 0.203133
+              translation -0.009025 -0.027958 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3390,8 +3438,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.062681 -0.023439 0
-              rotation 0 0 1 0.203133
+              translation -0.004507 -0.027707 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3400,8 +3448,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.067278 -0.022492 0
-              rotation 0 0 1 0.203133
+              translation 0.000011 -0.027456 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3410,8 +3458,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.071876 -0.021545 0
-              rotation 0 0 1 0.203133
+              translation 0.004529 -0.027205 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3420,202 +3468,362 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.027239 -0.026573 0
-              rotation 0 0 1 -2.730376
+              translation 0.009048 -0.026954 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.003595 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation -0.030076 -0.028639 0
-              rotation 0 0 1 -2.293726
+              translation 0.013566 -0.026702 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.003595 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation -0.031773 -0.031712 0
-              rotation 0 0 1 -1.857075
+              translation 0.018084 -0.026451 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.003595 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation -0.032012 -0.035214 0
-              rotation 0 0 1 -1.420425
+              translation 0.022602 -0.0262 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.003595 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation -0.030746 -0.038488 0
-              rotation 0 0 1 -0.983775
+              translation 0.027121 -0.025949 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.003595 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation -0.028215 -0.04092 0
-              rotation 0 0 1 -0.547125
+              translation 0.031639 -0.025697 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.003595 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation -0.024893 -0.042054 0
-              rotation 0 0 1 -0.110475
+              translation 0.036157 -0.025446 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.003595 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation -0.021404 -0.041676 0
-              rotation 0 0 1 0.326175
+              translation 0.040675 -0.025195 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.003595 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.079117 -0.019448 0
-              rotation 0 0 1 0.660749
+              translation 0.045194 -0.024944 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.083192 -0.015442 0
-              rotation 0 0 1 0.893248
+              translation 0.049712 -0.024693 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.086233 -0.010604 0
-              rotation 0 0 1 1.125747
+              translation 0.05423 -0.024441 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.088078 -0.005196 0
-              rotation 0 0 1 1.358245
+              translation 0.058748 -0.02419 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.088628 0.000491 0
-              rotation 0 0 1 1.590744
+              translation 0.063267 -0.023939 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.087852 0.006153 0
-              rotation 0 0 1 1.823243
+              translation 0.067785 -0.023688 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.085792 0.011483 0
-              rotation 0 0 1 2.055742
+              translation 0.072303 -0.023437 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.08256 0.016195 0
-              rotation 0 0 1 2.28824
+              translation 0.076821 -0.023185 0
+              rotation 0 0 1 0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.07833 0.020036 0
-              rotation 0 0 1 2.520739
+              translation -0.054116 -0.015168 0
+              rotation 0 0 1 -2.877726
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.003501 0.0016 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.073328 0.022798 0
-              rotation 0 0 1 2.753238
+              translation -0.057157 -0.016737 0
+              rotation 0 0 1 -2.452731
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.003501 0.0016 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.067824 0.024334 0
-              rotation 0 0 1 2.985737
+              translation -0.059281 -0.01942 0
+              rotation 0 0 1 -2.027737
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.003501 0.0016 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.062114 0.02456 0
-              rotation 0 0 1 -3.06495
+              translation -0.060109 -0.022741 0
+              rotation 0 0 1 -1.602742
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.003501 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation -0.059495 -0.026107 0
+              rotation 0 0 1 -1.177747
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.003501 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation -0.057547 -0.028921 0
+              rotation 0 0 1 -0.752752
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.003501 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation -0.054612 -0.030681 0
+              rotation 0 0 1 -0.327758
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.003501 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation -0.051212 -0.031075 0
+              rotation 0 0 1 0.097237
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.003501 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.084261 -0.022381 0
+              rotation 0 0 1 0.429869
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.089292 -0.019297 0
+              rotation 0 0 1 0.670138
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.093445 -0.015103 0
+              rotation 0 0 1 0.910407
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.09648 -0.010042 0
+              rotation 0 0 1 1.150676
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.098224 -0.004404 0
+              rotation 0 0 1 1.390945
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.098576 0.001487 0
+              rotation 0 0 1 1.631214
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.097517 0.007292 0
+              rotation 0 0 1 1.871483
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.095106 0.012679 0
+              rotation 0 0 1 2.111752
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.091482 0.017337 0
+              rotation 0 0 1 2.35202
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.086855 0.020999 0
+              rotation 0 0 1 2.592289
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.081488 0.023455 0
+              rotation 0 0 1 2.832558
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.075692 0.024563 0
+              rotation 0 0 1 3.072827
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
                 }
               ]
             }
@@ -3623,22 +3831,22 @@ PROTO ScaraRobot [
             }
 
             Transform {
-              translation 0 0 0.0305
+              translation 0 0 0.0255
               children [
-            # Closed-loop GT2 toothed timing belt at z=0.0305
+            # Closed-loop GT2 toothed timing belt at z=0.0255
             Transform {
-              translation 0.028573 0.031157 0
-              rotation 0 0 1 -0.203133
+              translation 0.016045 0.027262 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.098574 0.0016 0.006 }
+                  geometry Box { size 0.131232 0.0016 0.006 }
                 }
               ]
             }
             Transform {
-              translation -0.015476 0.039537 0
-              rotation 0 0 1 -0.203133
+              translation -0.045171 0.029968 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3647,8 +3855,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.010879 0.03859 0
-              rotation 0 0 1 -0.203133
+              translation -0.040653 0.029717 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3657,8 +3865,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.006281 0.037643 0
-              rotation 0 0 1 -0.203133
+              translation -0.036135 0.029466 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3667,8 +3875,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.001684 0.036696 0
-              rotation 0 0 1 -0.203133
+              translation -0.031617 0.029214 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3677,8 +3885,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.002914 0.035749 0
-              rotation 0 0 1 -0.203133
+              translation -0.027098 0.028963 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3687,8 +3895,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.007511 0.034802 0
-              rotation 0 0 1 -0.203133
+              translation -0.02258 0.028712 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3697,8 +3905,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.012109 0.033855 0
-              rotation 0 0 1 -0.203133
+              translation -0.018062 0.028461 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3707,8 +3915,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.016706 0.032908 0
-              rotation 0 0 1 -0.203133
+              translation -0.013544 0.02821 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3717,8 +3925,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.021304 0.031961 0
-              rotation 0 0 1 -0.203133
+              translation -0.009025 0.027958 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3727,8 +3935,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.025901 0.031014 0
-              rotation 0 0 1 -0.203133
+              translation -0.004507 0.027707 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3737,8 +3945,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.030499 0.030067 0
-              rotation 0 0 1 -0.203133
+              translation 0.000011 0.027456 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3747,8 +3955,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.035096 0.02912 0
-              rotation 0 0 1 -0.203133
+              translation 0.004529 0.027205 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3757,8 +3965,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.039693 0.028173 0
-              rotation 0 0 1 -0.203133
+              translation 0.009048 0.026954 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3767,8 +3975,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.044291 0.027226 0
-              rotation 0 0 1 -0.203133
+              translation 0.013566 0.026702 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3777,8 +3985,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.048888 0.026279 0
-              rotation 0 0 1 -0.203133
+              translation 0.018084 0.026451 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3787,8 +3995,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.053486 0.025332 0
-              rotation 0 0 1 -0.203133
+              translation 0.022602 0.0262 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3797,8 +4005,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.058083 0.024386 0
-              rotation 0 0 1 -0.203133
+              translation 0.027121 0.025949 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3807,8 +4015,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.062681 0.023439 0
-              rotation 0 0 1 -0.203133
+              translation 0.031639 0.025697 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3817,8 +4025,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.067278 0.022492 0
-              rotation 0 0 1 -0.203133
+              translation 0.036157 0.025446 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3827,8 +4035,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.071876 0.021545 0
-              rotation 0 0 1 -0.203133
+              translation 0.040675 0.025195 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3837,18 +4045,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.016827 0.000757 0
-              rotation 0 0 1 -0.534259
-              children [
-                Shape {
-                  appearance USE BeltRubber
-                  geometry Box { size 0.098574 0.0016 0.006 }
-                }
-              ]
-            }
-            Transform {
-              translation -0.021413 0.02417 0
-              rotation 0 0 1 -0.534259
+              translation 0.045194 0.024944 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3857,8 +4055,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.017373 0.02178 0
-              rotation 0 0 1 -0.534259
+              translation 0.049712 0.024693 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3867,8 +4065,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.013334 0.01939 0
-              rotation 0 0 1 -0.534259
+              translation 0.05423 0.024441 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3877,8 +4075,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.009294 0.017 0
-              rotation 0 0 1 -0.534259
+              translation 0.058748 0.02419 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3887,8 +4085,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.005254 0.01461 0
-              rotation 0 0 1 -0.534259
+              translation 0.063267 0.023939 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3897,8 +4095,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.001214 0.012219 0
-              rotation 0 0 1 -0.534259
+              translation 0.067785 0.023688 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3907,8 +4105,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.002826 0.009829 0
-              rotation 0 0 1 -0.534259
+              translation 0.072303 0.023437 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3917,8 +4115,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.006866 0.007439 0
-              rotation 0 0 1 -0.534259
+              translation 0.076821 0.023185 0
+              rotation 0 0 1 -0.055542
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3927,8 +4125,18 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.010906 0.005049 0
-              rotation 0 0 1 -0.534259
+              translation 0.01015 -0.005028 0
+              rotation 0 0 1 -0.305561
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.131232 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation -0.048074 0.014069 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3937,8 +4145,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.014945 0.002659 0
-              rotation 0 0 1 -0.534259
+              translation -0.043758 0.012707 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3947,8 +4155,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.018985 0.000268 0
-              rotation 0 0 1 -0.534259
+              translation -0.039442 0.011346 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3957,8 +4165,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.023025 -0.002122 0
-              rotation 0 0 1 -0.534259
+              translation -0.035127 0.009985 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3967,8 +4175,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.027065 -0.004512 0
-              rotation 0 0 1 -0.534259
+              translation -0.030811 0.008623 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3977,8 +4185,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.031105 -0.006902 0
-              rotation 0 0 1 -0.534259
+              translation -0.026496 0.007262 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3987,8 +4195,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.035145 -0.009292 0
-              rotation 0 0 1 -0.534259
+              translation -0.02218 0.005901 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -3997,8 +4205,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.039185 -0.011682 0
-              rotation 0 0 1 -0.534259
+              translation -0.017864 0.004539 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -4007,8 +4215,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.043224 -0.014073 0
-              rotation 0 0 1 -0.534259
+              translation -0.013549 0.003178 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -4017,8 +4225,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.047264 -0.016463 0
-              rotation 0 0 1 -0.534259
+              translation -0.009233 0.001817 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -4027,8 +4235,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.051304 -0.018853 0
-              rotation 0 0 1 -0.534259
+              translation -0.004917 0.000455 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -4037,8 +4245,8 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation 0.055344 -0.021243 0
-              rotation 0 0 1 -0.534259
+              translation -0.000602 -0.000906 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
@@ -4047,202 +4255,362 @@ PROTO ScaraRobot [
               ]
             }
             Transform {
-              translation -0.021404 0.041676 0
-              rotation 0 0 1 2.815418
+              translation 0.003714 -0.002267 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.003595 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation -0.024893 0.042054 0
-              rotation 0 0 1 -3.031117
+              translation 0.008029 -0.003628 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.003595 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation -0.028215 0.04092 0
-              rotation 0 0 1 -2.594467
+              translation 0.012345 -0.00499 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.003595 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation -0.030746 0.038488 0
-              rotation 0 0 1 -2.157817
+              translation 0.016661 -0.006351 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.003595 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation -0.032012 0.035214 0
-              rotation 0 0 1 -1.721167
+              translation 0.020976 -0.007712 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.003595 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation -0.031773 0.031712 0
-              rotation 0 0 1 -1.284517
+              translation 0.025292 -0.009074 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.003595 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation -0.030076 0.028639 0
-              rotation 0 0 1 -0.847867
+              translation 0.029607 -0.010435 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.003595 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation -0.027239 0.026573 0
-              rotation 0 0 1 -0.411217
+              translation 0.033923 -0.011796 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.003595 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.062114 -0.02456 0
-              rotation 0 0 1 -0.076643
+              translation 0.038239 -0.013158 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.067824 -0.024334 0
-              rotation 0 0 1 0.155856
+              translation 0.042554 -0.014519 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.073328 -0.022798 0
-              rotation 0 0 1 0.388355
+              translation 0.04687 -0.01588 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.07833 -0.020036 0
-              rotation 0 0 1 0.620854
+              translation 0.051186 -0.017242 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.08256 -0.016195 0
-              rotation 0 0 1 0.853352
+              translation 0.055501 -0.018603 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.085792 -0.011483 0
-              rotation 0 0 1 1.085851
+              translation 0.059817 -0.019964 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.087852 -0.006153 0
-              rotation 0 0 1 1.31835
+              translation 0.064132 -0.021326 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.088628 -0.000491 0
-              rotation 0 0 1 1.550849
+              translation 0.068448 -0.022687 0
+              rotation 0 0 1 -0.305561
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.0014 0.00096 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.088078 0.005196 0
-              rotation 0 0 1 1.783347
+              translation -0.051212 0.031075 0
+              rotation 0 0 1 3.044355
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.003501 0.0016 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.086233 0.010604 0
-              rotation 0 0 1 2.015846
+              translation -0.054612 0.030681 0
+              rotation 0 0 1 -2.813835
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.003501 0.0016 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.083192 0.015442 0
-              rotation 0 0 1 2.248345
+              translation -0.057547 0.028921 0
+              rotation 0 0 1 -2.38884
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.003501 0.0016 0.006 }
                 }
               ]
             }
             Transform {
-              translation 0.079117 0.019448 0
-              rotation 0 0 1 2.480844
+              translation -0.059495 0.026107 0
+              rotation 0 0 1 -1.963846
               children [
                 Shape {
                   appearance USE BeltRubber
-                  geometry Box { size 0.005753 0.0016 0.006 }
+                  geometry Box { size 0.003501 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation -0.060109 0.022741 0
+              rotation 0 0 1 -1.538851
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.003501 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation -0.059281 0.01942 0
+              rotation 0 0 1 -1.113856
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.003501 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation -0.057157 0.016737 0
+              rotation 0 0 1 -0.688861
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.003501 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation -0.054116 0.015168 0
+              rotation 0 0 1 -0.263866
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.003501 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.075692 -0.024563 0
+              rotation 0 0 1 0.068765
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.081488 -0.023455 0
+              rotation 0 0 1 0.309034
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.086855 -0.020999 0
+              rotation 0 0 1 0.549303
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.091482 -0.017337 0
+              rotation 0 0 1 0.789572
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.095106 -0.012679 0
+              rotation 0 0 1 1.029841
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.097517 -0.007292 0
+              rotation 0 0 1 1.27011
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.098576 -0.001487 0
+              rotation 0 0 1 1.510379
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.098224 0.004404 0
+              rotation 0 0 1 1.750648
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.09648 0.010042 0
+              rotation 0 0 1 1.990917
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.093445 0.015103 0
+              rotation 0 0 1 2.231186
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.089292 0.019297 0
+              rotation 0 0 1 2.471455
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
+                }
+              ]
+            }
+            Transform {
+              translation 0.084261 0.022381 0
+              rotation 0 0 1 2.711724
+              children [
+                Shape {
+                  appearance USE BeltRubber
+                  geometry Box { size 0.005944 0.0016 0.006 }
                 }
               ]
             }
@@ -4256,7 +4624,7 @@ PROTO ScaraRobot [
             HingeJoint {
               jointParameters HingeJointParameters {
                 axis 0 0 1
-                anchor 0.064 0 0.019
+                anchor 0.074 0 0.014
               }
               device [
                 RotationalMotor {
@@ -4271,7 +4639,7 @@ PROTO ScaraRobot [
                 }
               ]
               endPoint DEF Link1UpperArm Solid {
-                translation 0.064 0 0.019
+                translation 0.074 0 0.014
                 name "link1_upper_arm"
                 children [
                   # Coaxial 2-tier black plastic toothed pulley stack (lower = Y, upper = X)
@@ -7004,7 +7372,7 @@ PROTO ScaraRobot [
           boundingObject Transform {
             translation 0 0 0
             children [
-              Box { size 0.085 0.085 0.0198 }
+              Box { size 0.085 0.085 0.0108 }
             ]
           }
           physics Physics {

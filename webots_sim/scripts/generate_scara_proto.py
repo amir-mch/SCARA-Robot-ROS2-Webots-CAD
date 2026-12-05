@@ -900,8 +900,8 @@ def generate_proto(dims):
     gear_r = mm(wg["gripper_gear_diameter_mm"]) * 0.5
     pivot_spacing = mm(wg["gripper_pivot_spacing_mm"])
 
-    # Rod coordinates: rear (180 deg) and two front (+60, -60 deg)
-    rod_angles_deg = [180.0, 60.0, -60.0]
+    # Rod coordinates: 1 front rod (0 deg, under shoulder) and 2 rear rods (+120, -120 deg)
+    rod_angles_deg = [0.0, 120.0, -120.0]
     rod_pts = [
         (rod_r_circle * math.cos(math.radians(a)), rod_r_circle * math.sin(math.radians(a)))
         for a in rod_angles_deg
@@ -911,13 +911,10 @@ def generate_proto(dims):
     rod_len = tower_h - base_h * 0.4
     rod_center_z = base_h * 0.4 + rod_len * 0.5
 
-    # Z-axis NEMA-17 sits directly underneath the yellow motor mount plate
-    plate_bottom_z = motor_mount_z - motor_mount_t * 0.5
-    plate_top_z = motor_mount_z + motor_mount_t * 0.5
-    base_motor_z = plate_bottom_z - 0.020  # 40mm motor body flush against underside of plate
-
-    # Exposed 5mm shaft gap (4mm) above plate_top_z, then flexible aluminum coupler
-    coupler_bottom_z = plate_top_z + 0.004
+    # Z-axis NEMA-17 sits directly on the circular base (bottom at 4mm, top at 44mm)
+    base_motor_z = 0.024
+    # Flexible aluminum coupler sits below the middle triangular brace plate
+    coupler_bottom_z = 0.048
     coupler_top_z = coupler_bottom_z + coupler_h
     lead_start_z = coupler_top_z - 0.010  # clamped 10mm inside top of coupler
     lead_top_z = tower_h - top_t * 0.15
@@ -1002,70 +999,80 @@ def generate_proto(dims):
                 f"        }}\n"
             )
 
-    # Open triangular base frame (3 rod bosses + 3 outer beams + 3 mounting feet)
-    open_base_str = f"          Transform {{\n            translation 0 0 {fmt(base_h * 0.5)}\n            children [\n"
+    # Circular yellow base with 3 tall cylindrical rod clamp bosses + 3 mounting lugs
+    open_base_str = (
+        f"          Transform {{\n"
+        f"            translation 0 0 0.005\n"
+        f"            children [\n"
+        f"              Shape {{\n"
+        f"                appearance USE YellowPLA\n"
+        f"                geometry Cylinder {{ height 0.010 radius {fmt(base_r)} subdivision 32 }}\n"
+        f"              }}\n"
+        f"            ]\n"
+        f"          }}\n"
+        f"          Transform {{\n"
+        f"            translation 0 0 {fmt(base_h * 0.5)}\n"
+        f"            children [\n"
+    )
     for idx, (rx, ry) in enumerate(rod_pts):
         ang_rad = math.radians(rod_angles_deg[idx])
-        foot_x = (rod_r_circle + 0.022) * math.cos(ang_rad)
-        foot_y = (rod_r_circle + 0.022) * math.sin(ang_rad)
+        lug_x = (base_r + 0.006) * math.cos(ang_rad + 0.55)
+        lug_y = (base_r + 0.006) * math.sin(ang_rad + 0.55)
         open_base_str += (
             f"              Transform {{\n"
-            f"                translation {fmt(rx)} {fmt(ry)} 0\n"
+            f"                translation {fmt(rx)} {fmt(ry)} 0.005\n"
             f"                children [\n"
             f"                  Shape {{\n"
             f"                    appearance USE YellowPLA\n"
-            f"                    geometry Cylinder {{ height {fmt(base_h)} radius 0.015 }}\n"
+            f"                    geometry Cylinder {{ height {fmt(base_h + 0.010)} radius 0.014 }}\n"
             f"                  }}\n"
             f"                ]\n"
             f"              }}\n"
             f"              Transform {{\n"
-            f"                translation {fmt(foot_x)} {fmt(foot_y)} {fmt(-base_h * 0.5 + 0.005)}\n"
-            f"                rotation 0 0 1 {fmt(ang_rad)}\n"
+            f"                translation {fmt(lug_x)} {fmt(lug_y)} {fmt(-base_h * 0.5 + 0.005)}\n"
             f"                children [\n"
             f"                  Shape {{\n"
             f"                    appearance USE YellowPLA\n"
-            f"                    geometry Box {{ size 0.024 0.028 0.010 }}\n"
+            f"                    geometry Cylinder {{ height 0.010 radius 0.009 }}\n"
+            f"                  }}\n"
+            f"                  Transform {{\n"
+            f"                    translation 0 0 0.0052\n"
+            f"                    children [ Shape {{ appearance USE DarkSteel geometry Cylinder {{ height 0.001 radius 0.0022 }} }} ]\n"
             f"                  }}\n"
             f"                ]\n"
             f"              }}\n"
         )
     for i in range(3):
-        open_base_str += make_strut(rod_pts[i], rod_pts[(i + 1) % 3], 0.018, base_h, "USE YellowPLA", "              ")
+        open_base_str += make_strut(rod_pts[i], rod_pts[(i + 1) % 3], 0.016, base_h, "USE YellowPLA", "              ")
     open_base_str += "            ]\n          }\n"
 
-    # Yellow triangular motor mount plate on top of Z NEMA-17 (with 4 M3 bolts on top)
-    motor_mount_plate_str = build_tri_plate(motor_mount_z, motor_mount_t, include_center_hub=False, indent="          ")
-    # Add inner triangular web + 4 M3 mounting bolt heads on top of the motor mount plate
+    # Middle triangular brace plate above flexible coupler with 608ZZ guide bearing & Z-axis microswitch
+    motor_mount_plate_str = build_tri_plate(motor_mount_z, motor_mount_t, include_center_hub=True, indent="          ")
     motor_mount_plate_str += (
+        f"          # 608ZZ guide bearing in middle triangular brace plate\n"
         f"          Transform {{\n"
         f"            translation 0 0 {fmt(motor_mount_z)}\n"
         f"            children [\n"
+        f"              Shape {{ appearance USE AluminumSilver geometry Cylinder {{ height 0.007 radius 0.011 }} }}\n"
+        f"              Shape {{ appearance USE DarkSteel geometry Cylinder {{ height 0.0074 radius 0.0085 }} }}\n"
+        f"            ]\n"
+        f"          }}\n"
+        f"          # Z-axis Homing Microswitch mounted on rear edge of middle plate\n"
+        f"          Transform {{\n"
+        f"            translation -0.026 -0.018 {fmt(motor_mount_z + motor_mount_t * 0.5 + 0.003)}\n"
+        f"            children [\n"
+        f"              Shape {{ appearance USE BlackPLA geometry Box {{ size 0.012 0.006 0.006 }} }}\n"
+        f"              Transform {{\n"
+        f"                translation 0.001 0 0.0042\n"
+        f"                rotation 0 1 0 -0.22\n"
+        f"                children [ Shape {{ appearance USE AluminumSilver geometry Box {{ size 0.011 0.004 0.0008 }} }} ]\n"
+        f"              }}\n"
+        f"              Transform {{ translation -0.004 0 -0.004 children [ Shape {{ appearance USE AluminumSilver geometry Box {{ size 0.001 0.002 0.003 }} }} ] }}\n"
+        f"              Transform {{ translation  0.000 0 -0.004 children [ Shape {{ appearance USE AluminumSilver geometry Box {{ size 0.001 0.002 0.003 }} }} ] }}\n"
+        f"              Transform {{ translation  0.004 0 -0.004 children [ Shape {{ appearance USE AluminumSilver geometry Box {{ size 0.001 0.002 0.003 }} }} ] }}\n"
+        f"            ]\n"
+        f"          }}\n"
     )
-    # 4 struts forming a square/cross flange around the NEMA-17 top face (leaving center hole)
-    flange_bars = [
-        ((-0.021, 0.0155), (0.021, 0.0155)),
-        ((-0.021, -0.0155), (0.021, -0.0155)),
-        ((0.0155, -0.021), (0.0155, 0.021)),
-        ((-0.0155, -0.021), (-0.0155, 0.021)),
-    ]
-    for p1, p2 in flange_bars:
-        motor_mount_plate_str += make_strut(p1, p2, 0.010, motor_mount_t, "USE YellowPLA", "              ")
-    for rx, ry in rod_pts:
-        motor_mount_plate_str += make_strut((rx * 0.42, ry * 0.42), (rx, ry), 0.014, motor_mount_t, "USE YellowPLA", "              ")
-    for bx in (-0.0155, 0.0155):
-        for by in (-0.0155, 0.0155):
-            motor_mount_plate_str += (
-                f"              Transform {{\n"
-                f"                translation {fmt(bx)} {fmt(by)} {fmt(motor_mount_t * 0.5 + 0.0014)}\n"
-                f"                children [\n"
-                f"                  Shape {{\n"
-                f"                    appearance USE DarkSteel\n"
-                f"                    geometry Cylinder {{ height 0.0028 radius 0.0026 }}\n"
-                f"                  }}\n"
-                f"                ]\n"
-                f"              }}\n"
-            )
-    motor_mount_plate_str += "            ]\n          }\n"
 
     # Detailed aluminum flexible spiral shaft coupler
     collar_h = 0.007
@@ -1186,10 +1193,10 @@ def generate_proto(dims):
         f"          }}\n"
     )
 
-    # Two upper NEMA-17 motors mounted underneath Z-carriage at (-24mm, +-34mm)
+    # Two upper NEMA-17 motors mounted underneath rear Z-carriage shelf at (-52mm, +-23mm)
     # Motor shafts extend upward through carriage; GT2 pulleys sit above carriage
-    m_x = -0.024
-    m_y = 0.034
+    m_x = -0.052
+    m_y = 0.023
     m_z = -carriage_t * 0.5 - 0.020
     z_tier1 = carriage_t * 0.5 + 0.008   # Lower tier (Y-axis)
     z_tier2 = z_tier1 + 0.0115           # Upper tier (X-axis)
@@ -1502,13 +1509,13 @@ PROTO ScaraRobot [
             }}
             # 3 LM8UU linear bearing collars
 {carriage_bearings_str}
-            # Forward shoulder shelf extending to Joint 1 pivot
+            # Forward shoulder shelf extending from front (0 deg) rod to Joint 1 pivot
             Transform {{
-              translation {fmt(shoulder_x * 0.5 + 0.012)} 0 0
+              translation {fmt(0.5 * (rod_r_circle + shoulder_x))} 0 0
               children [
                 Shape {{
                   appearance USE YellowPLA
-                  geometry Box {{ size {fmt(shoulder_x + 0.024)} 0.064 {fmt(carriage_t)} }}
+                  geometry Box {{ size {fmt(shoulder_x - rod_r_circle + 0.016)} 0.052 {fmt(carriage_t)} }}
                 }}
               ]
             }}
@@ -1517,7 +1524,28 @@ PROTO ScaraRobot [
               children [
                 Shape {{
                   appearance USE YellowPLA
-                  geometry Cylinder {{ height {fmt(carriage_t)} radius 0.030 }}
+                  geometry Cylinder {{ height {fmt(carriage_t)} radius 0.026 }}
+                }}
+              ]
+            }}
+            # Two sloped yellow triangular reinforcing ribs on top of Z-carriage
+            Transform {{
+              translation 0.004 0.026 {fmt(carriage_t * 0.5 + 0.004)}
+              rotation 0 0 1 -0.45
+              children [
+                Shape {{
+                  appearance USE YellowPLA
+                  geometry Box {{ size 0.068 0.007 0.010 }}
+                }}
+              ]
+            }}
+            Transform {{
+              translation 0.004 -0.026 {fmt(carriage_t * 0.5 + 0.004)}
+              rotation 0 0 1 0.45
+              children [
+                Shape {{
+                  appearance USE YellowPLA
+                  geometry Box {{ size 0.068 0.007 0.010 }}
                 }}
               ]
             }}
