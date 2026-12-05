@@ -57,30 +57,34 @@ DEF Workbench Solid {
   }
 }
 
-# Dark desk mat in front of the robot
+# Coordinate Grid Mat centered at Shoulder IK Origin (x = 0.085, y = 0.0)
 DEF DeskMat Solid {
-  translation 0.34 0 0.001
+  translation 0.085 0 0.0005
   name "desk_mat"
   children [
     Shape {
       appearance PBRAppearance {
-        baseColor 0.10 0.11 0.13
+        baseColorMap ImageTexture {
+          url [
+            "textures/coordinate_grid.png"
+          ]
+        }
         roughness 0.85
         metalness 0.0
       }
       geometry Box {
-        size 0.45 0.44 0.002
+        size 0.60 0.60 0.001
       }
     }
   ]
   boundingObject Box {
-    size 0.45 0.44 0.002
+    size 0.60 0.60 0.001
   }
 }
 
-# Yellow target pen/stick for scale reference (as in video 1)
+# Yellow target object for scale & Pick-and-Place reference (at IK X=+20cm, Y=0cm -> world x=0.285m, height=8cm)
 DEF TargetPen Solid {
-  translation 0.325 0 0.072
+  translation 0.285 0 0.041
   name "target_pen"
   children [
     Shape {
@@ -90,13 +94,13 @@ DEF TargetPen Solid {
         metalness 0.05
       }
       geometry Cylinder {
-        height 0.140
+        height 0.080
         radius 0.007
       }
     }
   ]
   boundingObject Cylinder {
-    height 0.140
+    height 0.080
     radius 0.007
   }
 }
@@ -105,5 +109,5 @@ ScaraRobot {
   translation 0 0 0
   rotation 0 0 1 0
   name "scara_robot"
-  controller "<none>"
+  controller "scara_motion_controller"
 }

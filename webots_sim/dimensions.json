@@ -1,11 +1,11 @@
 {
   "tower": {
     "tower_height_mm": 264.0,
-    "rod_circle_radius_mm": 44.0,
+    "rod_circle_radius_mm": 50.0,
     "rod_diameter_mm": 8.0,
     "leadscrew_diameter_mm": 8.0,
     "base_height_mm": 22.0,
-    "base_radius_mm": 64.0,
+    "base_radius_mm": 70.0,
     "motor_mount_z_mm": 82.0,
     "motor_mount_thickness_mm": 6.0,
     "coupler_diameter_mm": 19.0,
@@ -20,7 +20,7 @@
     "z_min_mm": 132.0,
     "z_max_mm": 225.0,
     "carriage_thickness_mm": 12.0,
-    "shoulder_offset_x_mm": 74.0
+    "shoulder_offset_x_mm": 85.0
   },
   "arms": {
     "L1_mm": 130.0,

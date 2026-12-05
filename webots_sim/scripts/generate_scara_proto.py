@@ -1134,11 +1134,11 @@ def generate_proto(dims):
         f"          }}\n"
         f"          # Z-axis Homing Microswitch visual + static bumper target on rear edge of middle plate\n"
         f"          Transform {{\n"
-        f"            translation -0.032 -0.023 {fmt(motor_mount_z)}\n"
-        f"            children [ Shape {{ appearance USE YellowPLA geometry Box {{ size 0.012 0.014 {fmt(motor_mount_t)} }} }} ]\n"
+        f"            translation -0.035 -0.023 {fmt(motor_mount_z)}\n"
+        f"            children [ Shape {{ appearance USE YellowPLA geometry Box {{ size 0.014 0.014 {fmt(motor_mount_t)} }} }} ]\n"
         f"          }}\n"
         f"          Solid {{\n"
-        f"            translation -0.033 -0.023 {fmt(motor_mount_z + motor_mount_t * 0.5 + 0.0025)}\n"
+        f"            translation -0.036 -0.023 {fmt(motor_mount_z + motor_mount_t * 0.5 + 0.0025)}\n"
         f"            rotation 0 0 1 3.141593\n"
         f"            name \"z_limit_switch_body\"\n"
         f"            children [\n"
@@ -1270,9 +1270,9 @@ def generate_proto(dims):
         f"          }}\n"
     )
 
-    # Two upper NEMA-17 motors mounted underneath rear Z-carriage shelf at (-52mm, +-23mm)
+    # Two upper NEMA-17 motors mounted underneath rear Z-carriage shelf at (-56mm, +-23mm)
     # Motor shafts extend upward through carriage; GT2 pulleys sit above carriage
-    m_x = -0.052
+    m_x = -0.056
     m_y = 0.023
     m_z = -carriage_t * 0.5 - 0.020
     z_tier1 = carriage_t * 0.5 + 0.008   # Lower tier (Y-axis)
@@ -1615,22 +1615,22 @@ PROTO ScaraRobot [
             }}
             # Two sloped yellow triangular reinforcing ribs on top of Z-carriage
             Transform {{
-              translation 0.004 0.026 {fmt(carriage_t * 0.5 + 0.004)}
-              rotation 0 0 1 -0.45
+              translation 0.012 0.026 {fmt(carriage_t * 0.5 + 0.004)}
+              rotation 0 0 1 -0.52
               children [
                 Shape {{
                   appearance USE YellowPLA
-                  geometry Box {{ size 0.068 0.007 0.010 }}
+                  geometry Box {{ size 0.078 0.007 0.010 }}
                 }}
               ]
             }}
             Transform {{
-              translation 0.004 -0.026 {fmt(carriage_t * 0.5 + 0.004)}
-              rotation 0 0 1 0.45
+              translation 0.012 -0.026 {fmt(carriage_t * 0.5 + 0.004)}
+              rotation 0 0 1 0.52
               children [
                 Shape {{
                   appearance USE YellowPLA
-                  geometry Box {{ size 0.068 0.007 0.010 }}
+                  geometry Box {{ size 0.078 0.007 0.010 }}
                 }}
               ]
             }}
@@ -1653,10 +1653,10 @@ PROTO ScaraRobot [
               boundingObject Box {{ size 0.038 0.038 0.004 }}
             }}
             # Y-axis (Joint 1) Homing Microswitch (TouchSensor) protruding cleanly outside +Y rib near (+120 deg) column
-{make_microswitch(-0.006, 0.037, carriage_t * 0.5 + 0.0075, rot_str="0 0 1 1.570796", sensor_name="joint1_limit_switch", indent="            ")}
+{make_microswitch(-0.006, 0.042, carriage_t * 0.5 + 0.0075, rot_str="0 0 1 1.570796", sensor_name="joint1_limit_switch", indent="            ")}
 
             # ==================================================================
-            # JOINT 1: UPPER ARM (L1)
+            # JOINT 1: UPPER ARM (L1) — 270 deg sweep (+-135 deg)
             # ==================================================================
             HingeJoint {{
               jointParameters HingeJointParameters {{
@@ -1666,8 +1666,8 @@ PROTO ScaraRobot [
               device [
                 RotationalMotor {{
                   name "joint1_motor"
-                  minPosition -2.61799
-                  maxPosition 2.61799
+                  minPosition -2.35619
+                  maxPosition 2.35619
                   maxVelocity 3.0
                   maxTorque 10
                 }}
@@ -1759,8 +1759,13 @@ PROTO ScaraRobot [
                   }}
                   # Belt 3: closed-loop GT2 toothed belt from Shoulder Tier 3 to Elbow Tier 2
 {belt3_str}
-                  # X-axis (Joint 2) Homing Microswitch (TouchSensor) on -Y side of Link 1 (Rec2.mp4)
-{make_microswitch(0.042, -l1_w * 0.5 - 0.0025, l1_beam_z + 0.004, rot_str="1 0 0 1.570796", sensor_name="joint2_limit_switch", indent="                  ")}
+                  # Trigger tab on +Y side of Link 1 to actuate joint1_limit_switch at +133 deg
+                  Transform {{
+                    translation 0.095 0.027 {fmt(l1_beam_z)}
+                    children [ Shape {{ appearance USE BlackPLA geometry Box {{ size 0.010 0.016 0.012 }} }} ]
+                  }}
+                  # X-axis (Joint 2) Homing Microswitch (TouchSensor) on -Y side of Link 1
+{make_microswitch(0.095, -l1_w * 0.5 - 0.0025, l1_beam_z + 0.004, rot_str="1 0 0 1.570796", sensor_name="joint2_limit_switch", indent="                  ")}
                   # Two vertical steel guide/stop pins & side M3 screw on Link 1 (Rec2.mp4)
                   Transform {{
                     translation 0.034 0 {fmt(l1_beam_z + l1_t * 0.5 + 0.010)}
@@ -1777,7 +1782,7 @@ PROTO ScaraRobot [
                   }}
 
                   # ============================================================
-                  # JOINT 2: FOREARM (L2)
+                  # JOINT 2: FOREARM (L2) — 250 deg sweep (+-125 deg)
                   # ============================================================
                   HingeJoint {{
                     jointParameters HingeJointParameters {{
@@ -1787,8 +1792,8 @@ PROTO ScaraRobot [
                     device [
                       RotationalMotor {{
                         name "joint2_motor"
-                        minPosition -2.80
-                        maxPosition 2.80
+                        minPosition -2.18166
+                        maxPosition 2.18166
                         maxVelocity 4.0
                         maxTorque 8
                       }}
@@ -1830,18 +1835,18 @@ PROTO ScaraRobot [
                             }}
                           ]
                         }}
-                        # Downward Trigger Pin & lug on -Y side of Link 2 to activate X-axis microswitch (joint2_limit_switch)
+                        # Downward Trigger Pin & lug on -Y side of Link 2 to activate X-axis microswitch at -123 deg
                         Transform {{
-                          translation 0.0885 -0.016 {fmt(l2_beam_z - 0.004)}
+                          translation 0.038 -0.0155 {fmt(l2_beam_z - 0.004)}
                           children [
                             Shape {{
                               appearance USE BlackPLA
-                              geometry Box {{ size 0.008 0.008 0.008 }}
+                              geometry Box {{ size 0.008 0.007 0.008 }}
                             }}
                           ]
                         }}
                         Transform {{
-                          translation 0.0885 -0.018 0.0
+                          translation 0.038 -0.0165 0.0
                           children [
                             Shape {{
                               appearance USE ChromeSteel
@@ -2050,7 +2055,7 @@ PROTO ScaraRobot [
                             ]
                           }}
                           Transform {{
-                            translation 0.0885 -0.018 -0.003
+                            translation 0.038 -0.0165 -0.003
                             children [
                               Cylinder {{ height 0.018 radius 0.003 }}
                             ]
@@ -2064,10 +2069,20 @@ PROTO ScaraRobot [
                     }}
                   }}
                 ]
-                boundingObject Transform {{
-                  translation {fmt(l1_mid_x)} 0 {fmt(l1_beam_z - 0.0005)}
+                boundingObject Group {{
                   children [
-                    Box {{ size {fmt(L1 * 0.80)} {fmt(l1_w * 0.90)} 0.013 }}
+                    Transform {{
+                      translation {fmt(l1_mid_x)} 0 {fmt(l1_beam_z - 0.0005)}
+                      children [
+                        Box {{ size {fmt(L1 * 0.80)} {fmt(l1_w * 0.90)} 0.013 }}
+                      ]
+                    }}
+                    Transform {{
+                      translation 0.095 0.027 {fmt(l1_beam_z - 0.0005)}
+                      children [
+                        Box {{ size 0.010 0.016 0.013 }}
+                      ]
+                    }}
                   ]
                 }}
                 physics Physics {{
