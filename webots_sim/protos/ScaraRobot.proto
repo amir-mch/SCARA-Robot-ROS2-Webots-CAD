@@ -4651,9 +4651,9 @@ PROTO ScaraRobot [
               ]
             }
 
-            # Y-axis (Joint 1) Homing Microswitch sitting directly on carriage body near adjacent (+120 deg) column
+            # Y-axis (Joint 1) Homing Microswitch protruding cleanly outside +Y rib near (+120 deg) column so Y-arm hits lever
             Transform {
-              translation -0.01 0.031 0.009
+              translation -0.006 0.037 0.012
               rotation 0 0 1 1.570796
               children [
                 Shape { appearance USE BlackPLA geometry Box { size 0.012 0.0055 0.006 } }
