@@ -1111,8 +1111,12 @@ def generate_proto(dims):
         f"              Shape {{ appearance USE DarkSteel geometry Cylinder {{ height 0.0074 radius 0.0085 }} }}\n"
         f"            ]\n"
         f"          }}\n"
-        f"          # Z-axis Homing Microswitch on front-right edge of middle plate (Rec2.mp4)\n"
-        f"{make_microswitch(0.008, -0.024, motor_mount_z + motor_mount_t * 0.5 + 0.002, rot_str='0 0 1 -0.52', indent='          ')}"
+        f"          # Z-axis Homing Microswitch on rear edge of middle plate directly under rear NEMA-17 motor\n"
+        f"          Transform {{\n"
+        f"            translation -0.032 -0.023 {fmt(motor_mount_z)}\n"
+        f"            children [ Shape {{ appearance USE YellowPLA geometry Box {{ size 0.012 0.014 {fmt(motor_mount_t)} }} }} ]\n"
+        f"          }}\n"
+        f"{make_microswitch(-0.033, -0.023, motor_mount_z + motor_mount_t * 0.5 + 0.0025, rot_str='0 0 1 3.141593', indent='          ')}"
     )
 
     # Detailed aluminum flexible spiral shaft coupler
@@ -1608,8 +1612,8 @@ PROTO ScaraRobot [
             # Closed-loop GT2 toothed timing belts to coaxial shoulder pulley stack
 {belt1_str}
 {belt2_str}
-            # Y-axis (Joint 1) Homing Microswitch on -Y side wall of Z-carriage (Rec2.mp4)
-{make_microswitch(0.046, -0.025, carriage_t * 0.5 + 0.001, rot_str="0 0 1 0.15", indent="            ")}
+            # Y-axis (Joint 1) Homing Microswitch on +Y side of Z-carriage, rotated 90 deg
+{make_microswitch(0.046, 0.026, carriage_t * 0.5 + 0.0025, rot_str="0 0 1 1.570796", indent="            ")}
 
             # ==================================================================
             # JOINT 1: UPPER ARM (L1)
