@@ -1612,12 +1612,8 @@ PROTO ScaraRobot [
             # Closed-loop GT2 toothed timing belts to coaxial shoulder pulley stack
 {belt1_str}
 {belt2_str}
-            # Y-axis (Joint 1) Homing Microswitch moved back onto main carriage body near front column
-            Transform {{
-              translation 0.026 0.022 0
-              children [ Shape {{ appearance USE YellowPLA geometry Box {{ size 0.018 0.020 {fmt(carriage_t)} }} }} ]
-            }}
-{make_microswitch(0.026, 0.024, carriage_t * 0.5 + 0.0025, rot_str="0 0 1 1.570796", indent="            ")}
+            # Y-axis (Joint 1) Homing Microswitch sitting directly on carriage body near adjacent (+120 deg) column
+{make_microswitch(-0.010, 0.031, carriage_t * 0.5 + 0.003, rot_str="0 0 1 1.570796", indent="            ")}
 
             # ==================================================================
             # JOINT 1: UPPER ARM (L1)
