@@ -18,6 +18,7 @@ PROTO ScaraRobot [
     controller IS controller
     controllerArgs IS controllerArgs
     supervisor IS supervisor
+    selfCollision TRUE
     children [
       # ========================================================================
       # SHARED MATERIALS
@@ -540,29 +541,40 @@ PROTO ScaraRobot [
               Shape { appearance USE DarkSteel geometry Cylinder { height 0.0074 radius 0.0085 } }
             ]
           }
-          # Z-axis Homing Microswitch on rear edge of middle plate directly under rear NEMA-17 motor
+          # Z-axis Homing Microswitch visual + static bumper target on rear edge of middle plate
           Transform {
             translation -0.032 -0.023 0.082
             children [ Shape { appearance USE YellowPLA geometry Box { size 0.012 0.014 0.006 } } ]
           }
-          Transform {
+          Solid {
             translation -0.033 -0.023 0.0875
             rotation 0 0 1 3.141593
+            name "z_limit_switch_body"
             children [
-              Shape { appearance USE BlackPLA geometry Box { size 0.012 0.0055 0.006 } }
               Transform {
-                translation 0.003 0 0.0033
-                children [ Shape { appearance USE ConnectorWhite geometry Cylinder { height 0.0012 radius 0.0009 } } ]
+                translation 0 0 0
+                rotation 0 0 1 0
+                children [
+                  Shape { appearance USE BlackPLA geometry Box { size 0.012 0.0055 0.006 } }
+                  Transform {
+                    translation 0.003 0 0.0033
+                    children [ Shape { appearance USE ConnectorWhite geometry Cylinder { height 0.0012 radius 0.0009 } } ]
+                  }
+                  Transform {
+                    translation 0.0005 0 0.0044
+                    rotation 0 1 0 -0.22
+                    children [ Shape { appearance USE AluminumSilver geometry Box { size 0.012 0.0038 0.0006 } } ]
+                  }
+                  Transform { translation -0.004 0 -0.0045 children [ Shape { appearance USE AluminumSilver geometry Box { size 0.0009 0.0016 0.003 } } ] }
+                  Transform { translation  0.000 0 -0.0045 children [ Shape { appearance USE AluminumSilver geometry Box { size 0.0009 0.0016 0.003 } } ] }
+                  Transform { translation  0.004 0 -0.0045 children [ Shape { appearance USE AluminumSilver geometry Box { size 0.0009 0.0016 0.003 } } ] }
+                ]
               }
-              Transform {
-                translation 0.0005 0 0.0044
-                rotation 0 1 0 -0.22
-                children [ Shape { appearance USE AluminumSilver geometry Box { size 0.012 0.0038 0.0006 } } ]
-              }
-              Transform { translation -0.004 0 -0.0045 children [ Shape { appearance USE AluminumSilver geometry Box { size 0.0009 0.0016 0.003 } } ] }
-              Transform { translation  0.000 0 -0.0045 children [ Shape { appearance USE AluminumSilver geometry Box { size 0.0009 0.0016 0.003 } } ] }
-              Transform { translation  0.004 0 -0.0045 children [ Shape { appearance USE AluminumSilver geometry Box { size 0.0009 0.0016 0.003 } } ] }
             ]
+            boundingObject Transform {
+              translation 0 0 0.001
+              children [ Box { size 0.014 0.008 0.007 } ]
+            }
           }
 
           # Detailed aluminum flexible spiral shaft coupler
@@ -4651,10 +4663,19 @@ PROTO ScaraRobot [
               ]
             }
 
-            # Y-axis (Joint 1) Homing Microswitch protruding cleanly outside +Y rib near (+120 deg) column so Y-arm hits lever
-            Transform {
-              translation -0.006 0.037 0.012
+            # Z-axis Homing TouchSensor bumper on bottom of rear -Y NEMA-17 motor (hits static switch on middle plate)
+            TouchSensor {
+              translation -0.052 -0.023 -0.046
+              name "z_limit_switch"
+              type "bumper"
+              boundingObject Box { size 0.038 0.038 0.004 }
+            }
+            # Y-axis (Joint 1) Homing Microswitch (TouchSensor) protruding cleanly outside +Y rib near (+120 deg) column
+            TouchSensor {
+              translation -0.006 0.037 0.0135
               rotation 0 0 1 1.570796
+              name "joint1_limit_switch"
+              type "bumper"
               children [
                 Shape { appearance USE BlackPLA geometry Box { size 0.012 0.0055 0.006 } }
                 Transform {
@@ -4670,6 +4691,10 @@ PROTO ScaraRobot [
                 Transform { translation  0.000 0 -0.0045 children [ Shape { appearance USE AluminumSilver geometry Box { size 0.0009 0.0016 0.003 } } ] }
                 Transform { translation  0.004 0 -0.0045 children [ Shape { appearance USE AluminumSilver geometry Box { size 0.0009 0.0016 0.003 } } ] }
               ]
+              boundingObject Transform {
+                translation 0 0 0.001
+                children [ Box { size 0.014 0.008 0.007 } ]
+              }
             }
 
 
@@ -6324,10 +6349,12 @@ PROTO ScaraRobot [
                     ]
                   }
 
-                  # X-axis (Joint 2) Homing Microswitch on -Y side of Link 1 (Rec2.mp4)
-                  Transform {
+                  # X-axis (Joint 2) Homing Microswitch (TouchSensor) on -Y side of Link 1 (Rec2.mp4)
+                  TouchSensor {
                     translation 0.042 -0.0225 0.014
                     rotation 1 0 0 1.570796
+                    name "joint2_limit_switch"
+                    type "bumper"
                     children [
                       Shape { appearance USE BlackPLA geometry Box { size 0.012 0.0055 0.006 } }
                       Transform {
@@ -6343,6 +6370,10 @@ PROTO ScaraRobot [
                       Transform { translation  0.000 0 -0.0045 children [ Shape { appearance USE AluminumSilver geometry Box { size 0.0009 0.0016 0.003 } } ] }
                       Transform { translation  0.004 0 -0.0045 children [ Shape { appearance USE AluminumSilver geometry Box { size 0.0009 0.0016 0.003 } } ] }
                     ]
+                    boundingObject Transform {
+                      translation 0 0 0.001
+                      children [ Box { size 0.014 0.008 0.007 } ]
+                    }
                   }
 
                   # Two vertical steel guide/stop pins & side M3 screw on Link 1 (Rec2.mp4)
@@ -6371,8 +6402,8 @@ PROTO ScaraRobot [
                     device [
                       RotationalMotor {
                         name "joint2_motor"
-                        minPosition -2.61799
-                        maxPosition 2.61799
+                        minPosition -2.80
+                        maxPosition 2.80
                         maxVelocity 4.0
                         maxTorque 8
                       }
@@ -6668,6 +6699,25 @@ PROTO ScaraRobot [
                             Shape {
                               appearance USE BlackPLA
                               geometry Cylinder { height 0.014 radius 0.0135 }
+                            }
+                          ]
+                        }
+                        # Downward Trigger Pin & lug on -Y side of Link 2 to activate X-axis microswitch (joint2_limit_switch)
+                        Transform {
+                          translation 0.0885 -0.016 0.008
+                          children [
+                            Shape {
+                              appearance USE BlackPLA
+                              geometry Box { size 0.008 0.008 0.008 }
+                            }
+                          ]
+                        }
+                        Transform {
+                          translation 0.0885 -0.018 0.0
+                          children [
+                            Shape {
+                              appearance USE ChromeSteel
+                              geometry Cylinder { height 0.024 radius 0.0022 }
                             }
                           ]
                         }
@@ -7455,7 +7505,7 @@ PROTO ScaraRobot [
                             boundingObject Transform {
                               translation 0.012 0 -0.016
                               children [
-                                Box { size 0.020 0.032 0.026 }
+                                Box { size 0.016 0.028 0.020 }
                               ]
                             }
                             physics Physics {
@@ -7465,10 +7515,20 @@ PROTO ScaraRobot [
                           }
                         }
                       ]
-                      boundingObject Transform {
-                        translation 0.05 0 0.012
+                      boundingObject Group {
                         children [
-                          Box { size 0.075 0.0255 0.0119 }
+                          Transform {
+                            translation 0.05 0 0.0125
+                            children [
+                              Box { size 0.075 0.0252 0.010 }
+                            ]
+                          }
+                          Transform {
+                            translation 0.0885 -0.018 -0.003
+                            children [
+                              Cylinder { height 0.018 radius 0.003 }
+                            ]
+                          }
                         ]
                       }
                       physics Physics {
@@ -7479,9 +7539,9 @@ PROTO ScaraRobot [
                   }
                 ]
                 boundingObject Transform {
-                  translation 0.065 0 0.01
+                  translation 0.065 0 0.0095
                   children [
-                    Box { size 0.0975 0.034 0.0136 }
+                    Box { size 0.104 0.036 0.013 }
                   ]
                 }
                 physics Physics {
@@ -7494,7 +7554,7 @@ PROTO ScaraRobot [
           boundingObject Transform {
             translation 0 0 0
             children [
-              Box { size 0.085 0.085 0.0108 }
+              Box { size 0.085 0.085 0.010 }
             ]
           }
           physics Physics {
